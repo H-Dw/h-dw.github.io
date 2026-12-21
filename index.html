@@ -30,7 +30,7 @@
     rel="stylesheet" />
   <link rel="preload" as="image" href="assets/hero-bg.jpg" />
 
-  <link rel="stylesheet" href="css/site.css?v=20261221-8" />
+  <link rel="stylesheet" href="css/site.css?v=20261221-9" />
 </head>
 
 <body>
@@ -136,7 +136,10 @@
       <div class="shell">
         <h2 class="eyebrow publications-title" data-bind="publications.title"></h2>
         <div class="submissions">
-          <h3 class="publications-subtitle" data-bind="publications.submissions_title"></h3>
+          <div class="submissions-heading">
+            <h3 class="publications-subtitle" data-bind="publications.submissions_title"></h3>
+            <small data-bind="publications.submissions_note"></small>
+          </div>
           <ul id="submissions"></ul>
         </div>
         <h3 class="publications-subtitle" data-bind="publications.published_title"></h3>
@@ -199,7 +202,7 @@
   <script src="js/vendor/marked.min.js"></script>
   <script src="js/vendor/js-yaml.min.js"></script>
   <script src="js/protein-denoise.js?v=20260825-webp-1"></script>
-  <script src="js/site.js?v=20261221-8"></script>
+  <script src="js/site.js?v=20261221-9"></script>
 </body>
 
 </html>

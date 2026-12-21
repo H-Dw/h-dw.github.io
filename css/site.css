@@ -662,6 +662,15 @@ html[lang="zh-CN"] .hero-thesis { text-wrap: balance; }
 .publications-title { text-transform: none; }
 .publications-subtitle { font-size: 1.1rem; font-weight: 600; margin: 0 0 12px; }
 .submissions { margin-bottom: 26px; }
+.submissions-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 12px;
+}
+.submissions-heading h3 { margin: 0; }
+.submissions-heading small { font-size: 0.85rem; color: var(--slate); }
 .submissions ul { list-style: none; padding: 0; margin: 0; }
 .submissions li {
   display: grid;

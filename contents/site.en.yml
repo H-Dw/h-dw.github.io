@@ -101,6 +101,7 @@ publications:
   title: Publications
   link_label: Paper
   submissions_title: Submitted Manuscripts
+  submissions_note: Only the main research topics are shown.
   published_title: Published Works
   submissions:
   - topic: Protein binder design in a unified latent space
