@@ -101,6 +101,7 @@ publications:
   title: Publications
   link_label: Paper
   submissions_title: Submitted Manuscripts
+  published_title: Published Works
   submissions:
   - topic: Protein binder design in a unified latent space
     venue: CVPR 2027

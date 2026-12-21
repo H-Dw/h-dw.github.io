@@ -93,9 +93,10 @@ research:
   projects_label: 作为主要完成人的研究项目
 
 publications:
-  title: 发表成果
+  title: Publications
   link_label: 论文
   submissions_title: 待发表成果
+  published_title: 已发表成果
   submissions:
   - topic: 统一隐空间蛋白质结合物设计
     venue: CVPR 2027

@@ -659,8 +659,9 @@ html[lang="zh-CN"] .hero-thesis { text-wrap: balance; }
 .work p, .product p { margin: 6px 0 0; font-size: 0.96rem; color: var(--ink-2); }
 
 /* Publications */
+.publications-title { text-transform: none; }
+.publications-subtitle { font-size: 1.1rem; font-weight: 600; margin: 0 0 12px; }
 .submissions { margin-bottom: 26px; }
-.submissions h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 12px; }
 .submissions ul { list-style: none; padding: 0; margin: 0; }
 .submissions li {
   display: grid;
@@ -688,7 +689,7 @@ html[lang="zh-CN"] .hero-thesis { text-wrap: balance; }
   font: 0.9rem/1.8 var(--font-mono);
   color: var(--alpen);
 }
-.publist h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.45; margin: 0; }
+.publist h4 { font-size: 1.05rem; font-weight: 600; line-height: 1.45; margin: 0; }
 .publist a { color: var(--ink); }
 .publist a:hover { color: var(--glacier); }
 .paper-link { font: 0.8rem var(--font-mono); color: var(--glacier); white-space: nowrap; }
@@ -974,7 +975,7 @@ body:has(.demo-lightbox[open]) { overflow: hidden; }
   .pos { grid-template-columns: 62px 1fr; grid-template-areas: "period period" "logo identity" ". details"; }
   .pos-period { padding-top: 0; }
   .publist li { gap: 14px; }
-  .publist h3 { font-size: 1rem; overflow-wrap: anywhere; }
+  .publist h4 { font-size: 1rem; overflow-wrap: anywhere; }
   .contact-mail { flex-wrap: wrap; justify-content: center; }
 }
 

@@ -132,7 +132,7 @@
           title = '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + title +
             ' <span class="paper-link">' + esc(label) + ' ↗</span></a>';
         }
-        return '<li><div><h3>' + title + '</h3><p>' + esc(paper.venue) +
+        return '<li><div><h4>' + title + '</h4><p>' + esc(paper.venue) +
           ' <span class="separator">·</span> ' + md(paper.authors) + '</p></div></li>';
       }).join("") + '</ol>';
     }
@@ -215,7 +215,7 @@
   }
 
   function load(lang) {
-    return fetch("contents/site." + lang + ".yml?v=20261221-7", { cache: "no-cache" })
+    return fetch("contents/site." + lang + ".yml?v=20261221-8", { cache: "no-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.text();
