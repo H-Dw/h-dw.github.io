@@ -659,6 +659,22 @@ html[lang="zh-CN"] .hero-thesis { text-wrap: balance; }
 .work p, .product p { margin: 6px 0 0; font-size: 0.96rem; color: var(--ink-2); }
 
 /* Publications */
+.submissions { margin-bottom: 26px; }
+.submissions h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 12px; }
+.submissions ul { list-style: none; padding: 0; margin: 0; }
+.submissions li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 20px;
+  padding-block: 5px;
+  font-size: 0.92rem;
+  color: var(--slate);
+}
+.submissions strong { color: var(--ink-2); font-weight: 500; }
+.submission-status { color: var(--alpen); white-space: nowrap; }
+@media (max-width: 900px) {
+  .submissions li { grid-template-columns: 1fr; }
+}
 .publist { list-style: none; counter-reset: paper; padding: 0; margin: 0; }
 .publist li {
   counter-increment: paper;

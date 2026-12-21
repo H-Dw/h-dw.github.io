@@ -100,6 +100,17 @@ research:
 publications:
   title: Publications
   link_label: Paper
+  submissions_title: Submitted Manuscripts
+  submissions:
+  - topic: Protein binder design in a unified latent space
+    venue: CVPR 2027
+    status: Submitted
+  - topic: Fusion protein screening with FANGS
+    venue: Nature Structural & Molecular Biology
+    status: Submitted
+  - topic: Modeling flexible protein complexes
+    venue: Nature Communications
+    status: Under review
   items:
   - title: Trichome-Specific Analysis and Weighted Gene Co-Expression Correlation Network Analysis (WGCNA) Reveal Potential Regulation Mechanism of Artemisinin Biosynthesis in *Artemisia annua*
     venue: International Journal of Molecular Sciences, 2023

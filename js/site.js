@@ -136,6 +136,10 @@
           ' <span class="separator">·</span> ' + md(paper.authors) + '</p></div></li>';
       }).join("") + '</ol>';
     }
+    document.getElementById("submissions").innerHTML = pubs.submissions.map(function (item) {
+      return '<li><strong>' + esc(item.topic) + '</strong><span>' + esc(item.venue) +
+        ' <span class="submission-status">· ' + esc(item.status) + '</span></span></li>';
+    }).join("");
     document.getElementById("pubs").innerHTML = list(pubs.items);
   }
 
@@ -211,7 +215,7 @@
   }
 
   function load(lang) {
-    return fetch("contents/site." + lang + ".yml?v=20261221-4", { cache: "no-cache" })
+    return fetch("contents/site." + lang + ".yml?v=20261221-5", { cache: "no-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.text();
