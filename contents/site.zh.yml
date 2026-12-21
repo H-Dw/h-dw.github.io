@@ -79,7 +79,7 @@ research:
       goal: 探索如何生成在形状上与目标蛋白互补的结合蛋白。
     - id: signal
       name: FANGS
-      goal: 基于隐空间特征，评估融合蛋白候选方案。
+      goal: 基于隐空间特征，评估融合蛋白候选方案对功能的维持潜力。
   - id: agents
     numeral: II
     label: 智能体系统
