@@ -95,12 +95,12 @@
     document.getElementById("tracks").innerHTML = research.tracks.map(function (track) {
       var items = track.stages.map(function (work) {
         return '<article class="work" id="p-' + esc(work.id) + '">' +
-          '<header><h4>' + esc(work.name) + '</h4><span>' + esc(work.role) + '</span></header>' +
+          '<h5>' + esc(work.name) + '</h5>' +
           '<p>' + esc(work.goal) + '</p></article>';
       }).join("");
       return '<section class="track track--' + esc(track.id) + '" id="track-' + esc(track.id) + '">' +
-        '<h3><span aria-hidden="true">' + esc(track.numeral) + '</span>' + esc(track.label) +
-        '</h3>' + items + '</section>';
+        '<h4><span aria-hidden="true">' + esc(track.numeral) + '</span>' + esc(track.label) +
+        '</h4>' + items + '</section>';
     }).join("");
   }
 
@@ -110,11 +110,13 @@
       return '<article class="product" id="project-' + esc(project.id) + '">' +
         '<h3>' + esc(project.name) + '</h3><span>' + esc(project.badge) + '</span>' +
         '<p>' + esc(project.summary) + '</p>' +
-        '<button type="button" aria-haspopup="dialog" aria-label="' +
+        '<a class="preview" href="' + esc(img.src) + '" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="' +
           esc(projects.expand + " · " + project.name) + '">' +
           '<img src="' + esc(img.src) + '" width="' + esc(img.width) + '" height="' +
           esc(img.height) + '" loading="lazy" alt="' + esc(img.alt) + '">' +
-          '<span aria-hidden="true">↗</span></button></article>';
+          '<span class="preview-action">' + esc(projects.expand) +
+          ' <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
+          '<circle cx="8" cy="8" r="6"/><path d="M12.5 12.5 18 18M5 8h6M8 5v6"/></svg></span></a></article>';
     }).join("");
   }
 
@@ -129,30 +131,34 @@
             ' <span class="paper-link">' + esc(label) + ' ↗</span></a>';
         }
         return '<li><div><h3>' + title + '</h3><p>' + esc(paper.venue) +
-          ' · <span>' + esc(paper.role) + '</span></p></div></li>';
+          ' <span class="separator">·</span> ' + md(paper.authors) + '</p></div></li>';
       }).join("") + '</ol>';
     }
-    document.getElementById("pubs").innerHTML = list(pubs.selected) +
-      '<details><summary>' + esc(pubs.more_label) + '</summary>' + list(pubs.more) +
-      '<p class="ongoing">' + esc(pubs.ongoing) + '</p></details>';
+    document.getElementById("pubs").innerHTML = list(pubs.items);
   }
 
   function renderPositions(list) {
     document.getElementById("positions").innerHTML = list.map(function (p) {
+      var tag = p.designation ? '<span class="school-tag">' + esc(p.designation) + '</span>' : '';
+      var ranking = p.ranking ? ' <span class="qs-rank">' + esc(p.ranking) + '</span>' : '';
       return '<article class="pos"><div class="pos-period">' + esc(p.period) + '</div>' +
         '<div class="pos-logo"><img src="' + esc(p.logo_image) + '" alt=""></div>' +
-        '<div class="pos-identity"><h3 class="pos-org">' + esc(p.org) + '</h3>' +
+        '<div class="pos-identity"><h3 class="pos-org">' + esc(p.org) + tag + '</h3>' +
         '<p class="pos-unit">' + esc(p.unit) + '</p></div>' +
-        '<div class="pos-details"><p class="pos-role">' + esc(p.role) + '</p>' +
+        '<div class="pos-details"><p class="pos-role">' + esc(p.role) + ranking + '</p>' +
         (p.focus ? '<p class="pos-focus">' + esc(p.focus) + '</p>' : '') +
         '</div></article>';
     }).join("");
   }
 
   function renderAwards(awards) {
-    document.getElementById("awards").innerHTML = awards.items.map(function (award) {
-      return '<li><strong>' + esc(award.text) + '</strong><span>' + esc(award.org) + '</span></li>';
-    }).join("");
+    function list(items) {
+      return items.map(function (award) {
+        return '<li><strong>' + esc(award.text) + '</strong><span>' + esc(award.org) + '</span></li>';
+      }).join("");
+    }
+    document.getElementById("awards").innerHTML = list(awards.items);
+    document.getElementById("competitions").innerHTML = list(awards.competitions);
   }
 
   function renderMisc(data) {
@@ -197,6 +203,8 @@
     renderActions(data.hero.actions);
     renderTracks(data.research);
     renderProjects(data.projects);
+    document.getElementById("demo-zoom").dataset.zoom = data.projects.zoom;
+    document.getElementById("demo-zoom").dataset.fit = data.projects.fit;
     renderPubs(data.publications);
     renderPositions(data.background.positions);
     renderAwards(data.awards);
@@ -205,7 +213,7 @@
   }
 
   function load(lang) {
-    return fetch("contents/site." + lang + ".yml?v=20261221-1", { cache: "no-cache" })
+    return fetch("contents/site." + lang + ".yml?v=20261221-2", { cache: "no-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.text();
@@ -267,21 +275,50 @@
     setLang(new URLSearchParams(location.search).get("lang"));
 
     var lightbox = document.getElementById("demo-lightbox");
+    var viewport = lightbox.querySelector(".demo-viewport");
+    var full = document.getElementById("demo-lightbox-image");
+    var zoom = document.getElementById("demo-zoom");
+    var opener;
+
+    function setZoom(active, x, y) {
+      viewport.classList.toggle("actual-size", active);
+      zoom.textContent = active ? zoom.dataset.fit : zoom.dataset.zoom;
+      zoom.setAttribute("aria-pressed", String(active));
+      viewport.scrollLeft = active ? x * full.clientWidth - viewport.clientWidth / 2 : 0;
+      viewport.scrollTop = active ? y * full.clientHeight - viewport.clientHeight / 2 : 0;
+    }
+
     document.getElementById("project-cases").addEventListener("click", function (event) {
-      var button = event.target.closest("button");
-      if (!button) return;
-      var preview = button.querySelector("img");
-      var full = document.getElementById("demo-lightbox-image");
-      full.src = preview.src;
-      full.alt = preview.alt;
-      document.getElementById("demo-lightbox-caption").textContent = preview.alt;
+      var link = event.target.closest(".preview");
+      // Keep the image link functional for older browsers and new tabs.
+      if (!link || !lightbox.showModal || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      opener = link;
+      full.src = link.href;
+      full.alt = link.querySelector("img").alt;
+      document.getElementById("demo-lightbox-caption").textContent =
+        link.closest("article").querySelector("h3").textContent;
       lightbox.showModal();
+      setZoom(false);
+    });
+    zoom.addEventListener("click", function () {
+      setZoom(!viewport.classList.contains("actual-size"), 0.5, 0.5);
+    });
+    full.addEventListener("click", function (event) {
+      var bounds = full.getBoundingClientRect();
+      setZoom(!viewport.classList.contains("actual-size"),
+        (event.clientX - bounds.left) / bounds.width,
+        (event.clientY - bounds.top) / bounds.height);
     });
     document.getElementById("demo-lightbox-close").addEventListener("click", function () {
       lightbox.close();
     });
     lightbox.addEventListener("click", function (event) {
       if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener("close", function () {
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
     });
 
     document.getElementById("lang-toggle").addEventListener("click", function () {

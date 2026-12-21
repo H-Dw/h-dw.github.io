@@ -1,15 +1,14 @@
 meta:
   skip: Skip to content
   title: Dawei Huang · Generative AI & Agentic Systems Researcher
-  description: I work on AI for Science at Shanghai Jiao Tong University. I study how generative models represent molecular structures and how AI agents can help researchers choose their next
-    experiment.
+  description: Dawei Huang studies generative AI and agentic systems, with a focus on knowledge-guided representations for science.
   switch_to: 中文
   switch_hint: Switch to Chinese
 
 nav:
   background: Experience
   research: Research
-  publications: Papers
+  publications: Publications
   projects: Products
   honors: Honors
   contact: Contact
@@ -19,10 +18,14 @@ hero:
   name_native: 黄达威
   eyebrow: Generative AI & Agentic Systems Researcher
   thesis: >-
-    I work on **AI for Science** at Shanghai Jiao Tong University. I use generative models to study molecular structures and build AI agents to help researchers plan experiments.
+    I see each model as engaging with the world from a particular perspective. Inwardly, representation
+    gathers complexity until material regularities appear. Outwardly, Agentic Systems
+    let partial views test, correct and coordinate with one another. **Knowledge-guided representation
+    gives both a common form.** It shapes what compression leaves behind and
+    lets plurality disclose the whole.
   portrait_alt: Dawei Huang
   actions:
-  - text: Selected papers
+  - text: Publications
     href: '#publications'
     icon: doc
     primary: true
@@ -54,11 +57,15 @@ background:
     period: Sep 2023 – Jul 2026
     logo_image: assets/sustech-mark.png
     focus: My research focused on structure-based protein design.
+    designation: Double First-Class
   - org: South China Agricultural University
     unit: Dingying Innovation Class
     role: B.Eng. in Software Engineering and B.Sc. in Agronomy
     period: Sep 2019 – Jun 2023
     logo_image: assets/scau.png
+    designation: Double First-Class
+    ranking: 'QS #28'
+    focus: My research focused on mining multi-omics data for biological insights.
 
 research:
   eyebrow: Research
@@ -75,11 +82,9 @@ research:
     stages:
     - id: space
       name: CoLatent
-      role: First author
       goal: I study how to generate proteins that fit the surface of a target protein.
     - id: signal
       name: FANGS
-      role: First author
       goal: I evaluate fusion protein designs to help researchers prioritize candidates for testing.
   - id: agents
     numeral: II
@@ -87,53 +92,49 @@ research:
     stages:
     - id: harness
       name: BinderLoop
-      role: Conceived and built independently
       goal: The agent identifies which designs merit further exploration within a fixed computing budget.
     - id: evoseek
       name: EvoSEEK
-      role: Conceived and built independently
       goal: AI agents draw on published research and past results to propose hypotheses for the next experiment.
+  projects_label: Projects I helped lead
+  collaboration: Collaborative research · Flexible protein complex modeling (ongoing, fourth author)
 
 publications:
-  eyebrow: Publications
-  title: Selected papers
+  title: Publications
   link_label: Paper
-  selected:
+  items:
   - title: Collective Supervision for Unified Biomolecular Conformation and Dynamics Modeling with CoDyna
     venue: NeurIPS 2026
-    role: Third author
     url: https://neurips.cc/virtual/2026/poster/154861
+    authors: Kaiwen Cheng, Fandi Wu, **Dawei Huang**, Jun Wu, Jianhua Yao
+  - title: 'FoldAbS: Repurposing the Protein Folding Model as a Foundation Encoder for Antibody Screening'
+    venue: NeurIPS 2026
+    url: https://neurips.cc/virtual/2026/poster/149721
+    authors: Jun Wu, Fandi Wu, Xinyuan Zhu, **Dawei Huang**, et al.
   - title: 'UpTCR: a unified progressive knowledge transfer foundation model for robust T-cell receptor-antigen binding recognition'
     venue: Nature Communications, 2026
     doi: 10.1038/s41467-026-78075-x
-    role: Co-author
-  - title: Trichome-Specific Analysis and Weighted Gene Co-Expression Correlation Network Analysis (WGCNA) Reveal Potential Regulation Mechanism of Artemisinin Biosynthesis in *Artemisia annua*
-    venue: International Journal of Molecular Sciences, 2023
-    role: First author
-    doi: 10.3390/ijms24108473
-  more_label: Other papers and patent
-  more:
-  - title: 'FoldAbS: Repurposing the Protein Folding Model as a Foundation Encoder for Antibody Screening'
-    venue: NeurIPS 2026
-    role: Fourth author
-    url: https://neurips.cc/virtual/2026/poster/149721
+    authors: Tianxu Lv, Yang Xiao, …, **Dawei Huang**, …, Xiang Pan
   - title: Constructing and characterizing trillion-scale combinatorial chemical library
     venue: Journal of Cheminformatics, 2026
-    role: Third author
     doi: 10.1186/s13321-026-01185-7
+    authors: Jiaqi Su, Fu V. Song, **Dawei Huang**, Maofu Liao
+  - title: Trichome-Specific Analysis and Weighted Gene Co-Expression Correlation Network Analysis (WGCNA) Reveal Potential Regulation Mechanism of Artemisinin Biosynthesis in *Artemisia annua*
+    venue: International Journal of Molecular Sciences, 2023
+    doi: 10.3390/ijms24108473
+    authors: '**Dawei Huang**, Guixian Zhong, Shiyang Zhang, et al.'
   - title: Promiscuous *Artemisia annua* glycosylphosphatidylinositol-anchored lipid transfer protein 1 (AaLTPG1) promotes terpenoids accumulation in planta
     venue: Industrial Crops and Products, 2023
-    role: Fourth author
     doi: 10.1016/j.indcrop.2023.117684
+    authors: Shiyang Zhang, Huiting Xu, Guixian Zhong, **Dawei Huang**, et al.
   - title: Separation device for artemisinin and polymethoxyflavones
-    venue: CN202220443530.3
-    role: Second inventor
-  ongoing: Ongoing work · Flexible protein complex modeling · Fourth author
+    venue: Utility model patent · CN202220443530.3
+    authors: Bo Wang, **Dawei Huang**, Guixian Zhong
 
 projects:
   eyebrow: Products
   title: AI agents in practice
-  expand: Enlarge image
+  expand: View screenshot
   close: Close
   items:
   - id: hepai
@@ -147,23 +148,35 @@ projects:
       alt: HePai comparing three itineraries for a group outing
   - id: hackerchain
     name: HackerChain
-    badge: AI Future Hackathon · Team placed 8th
+    badge: Team project
     summary: For this startup assistant, I built the features that extract requirements from conversations and generate brand posters.
     image:
       src: assets/demos/hackerchain-workflow.jpg
       width: 1280
       height: 1617
       alt: HackerChain showing the conversation and a preview of a marketing post
+  zoom: Actual size
+  fit: Fit to window
 
 awards:
-  label: Selected honors
+  label: Honors and awards
   items:
   - text: Outstanding Poster Award
     org: South China Structural Biology Conference
-  - text: Outstanding Graduate Student 2026 · Top-10 Graduate of the School
+  - text: Special-Class Scholarship
     org: SUSTech
-  - text: Special-Class Scholarship (highest tier)
-    org: SUSTech
+  - text: Outstanding Graduate Student
+    org: SUSTech · Class of 2026
+  - text: Top 10 Graduates of the School of Life Sciences
+    org: SUSTech · Class of 2026
+  - text: Outstanding Undergraduate
+    org: South China Agricultural University · Class of 2023
+  competition_label: Team competition results
+  competitions:
+  - text: IgGM model · Top 3
+    org: AIntibody global antibody design challenge
+  - text: HackerChain · 8th place
+    org: AI Future Hackathon
 
 contact:
   eyebrow: Contact

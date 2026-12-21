@@ -30,7 +30,7 @@
     rel="stylesheet" />
   <link rel="preload" as="image" href="assets/hero-bg.jpg" />
 
-  <link rel="stylesheet" href="css/site.css?v=20261221-1" />
+  <link rel="stylesheet" href="css/site.css?v=20261221-2" />
 </head>
 
 <body>
@@ -127,7 +127,9 @@
             </div>
           </figure>
         </div>
+        <h3 class="projects-label" data-bind="research.projects_label"></h3>
         <div class="tracks" id="tracks"></div>
+        <p class="collaboration" data-bind="research.collaboration"></p>
       </div>
     </section>
 
@@ -135,7 +137,6 @@
     <section class="section section-alt" id="publications">
       <div class="shell">
         <div class="section-head">
-          <p class="eyebrow" data-bind="publications.eyebrow"></p>
           <h2 class="section-title" data-bind="publications.title"></h2>
         </div>
         <div class="pubs" id="pubs"></div>
@@ -157,6 +158,8 @@
       <div class="shell">
         <h2 class="eyebrow" data-bind="awards.label"></h2>
         <ul class="awardlist" id="awards"></ul>
+        <h3 class="eyebrow" data-bind="awards.competition_label"></h3>
+        <ul class="awardlist" id="competitions"></ul>
       </div>
     </section>
 
@@ -174,9 +177,12 @@
   <dialog class="demo-lightbox" id="demo-lightbox" aria-labelledby="demo-lightbox-caption">
     <div class="demo-lightbox-toolbar">
       <span id="demo-lightbox-caption"></span>
+      <button id="demo-zoom" type="button" data-bind="projects.zoom" aria-pressed="false"></button>
       <button id="demo-lightbox-close" type="button" data-bind="projects.close"></button>
     </div>
-    <img id="demo-lightbox-image" alt="" />
+    <div class="demo-viewport" tabindex="0" aria-labelledby="demo-lightbox-caption">
+      <img id="demo-lightbox-image" alt="" />
+    </div>
   </dialog>
 
   <footer class="footer">
@@ -194,7 +200,7 @@
   <script src="js/vendor/marked.min.js"></script>
   <script src="js/vendor/js-yaml.min.js"></script>
   <script src="js/protein-denoise.js?v=20260825-webp-1"></script>
-  <script src="js/site.js?v=20261221-1"></script>
+  <script src="js/site.js?v=20261221-2"></script>
 </body>
 
 </html>

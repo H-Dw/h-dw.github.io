@@ -10,9 +10,10 @@ agentic systems and AI for Science.
 Edit `contents/site.zh.yml` and `contents/site.en.yml` together. The page
 loads these files directly. Keep keys and project IDs consistent across languages.
 
-- Keep research entries under `research.tracks[].stages` to a goal and a role.
-- Place papers under `publications.selected` or `publications.more`. Use a DOI
-  or a verified public URL. Titles and the introduction support inline Markdown.
+- Keep research entries under `research.tracks[].stages` to a short goal.
+  The shared heading describes the contributor role.
+- Place papers under `publications.items`. Use a DOI
+  or a verified public URL. Titles, author lists and the introduction support inline Markdown.
 - Each product has one screenshot with intrinsic dimensions and localized alt text.
 - Keep personal documents outside this public repository. Files and comments are
   accessible even when there is no visible link. Review the staged changes before publishing.
