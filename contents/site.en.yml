@@ -104,10 +104,10 @@ publications:
   submissions:
   - topic: Protein binder design in a unified latent space
     venue: CVPR 2027
-    status: Submitted
+    status: Under review
   - topic: Fusion protein screening with FANGS
     venue: Nature Structural & Molecular Biology
-    status: Submitted
+    status: Under review
   - topic: Modeling flexible protein complexes
     venue: Nature Communications
     status: Under review
