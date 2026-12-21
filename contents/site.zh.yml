@@ -160,7 +160,7 @@ projects:
     name: HackerChain
     award: AI Future 黑客马拉松 第八名
     badge: 团队开发
-    summary: 我为这款创业助手开发了需求提取和品牌海报生成功能。
+    summary: 负责开发需求提取和品牌海报生成功能。
     image:
       src: assets/demos/hackerchain-workflow.jpg
       width: 1280
