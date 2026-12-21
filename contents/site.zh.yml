@@ -1,450 +1,170 @@
-# ---------------------------------------------------------------------------
-# 中文内容。修改本文件即可更新中文版页面，不需要碰 HTML。
-# 所有文本字段都支持行内 markdown（**加粗**、*斜体*、`代码`、[链接](url)）。
-# site.en.yml 必须保持完全相同的结构。
-# ---------------------------------------------------------------------------
-
 meta:
-  title: "黄达威 · 隐空间生成与智能体系统"
-  description: >-
-    黄达威，研究面向蛋白质结构生成的隐空间表征，以及协调执行状态与知识状态的智能体系统，曾在腾讯科学大模型组开展研究实习。
-  switch_to: "EN"
-  switch_hint: "切换到英文"
+  skip: 跳至正文
+  title: 黄达威 · 生成式 AI 与智能体系统研究者
+  description: 我在上海交通大学从事 AI for Science 研究，关注生成模型如何描述分子结构，以及智能体如何帮助研究者选择下一步实验。
+  switch_to: EN
+  switch_hint: 切换到英文
 
 nav:
-  research: 研究
-  projects: Agent 产品
-  publications: 成果
   background: 经历
+  research: 研究
+  publications: 论文
+  projects: 产品
+  honors: 荣誉
   contact: 联系
 
 hero:
   name: 黄达威
   name_native: Dawei Huang
-  eyebrow: 隐空间生成 · 智能体系统
-  thesis: >-
-    在我看来，模型理解世界有内外两条相通的路径，这让我想到《中庸》所说的“致广大而尽精微”。向内，表征收束复杂现象，直至物质交互的规律浮现。向外，不同模型各见一隅，智能体系统让这些视角相互检验、校正并协同工作。**知识驱动的表征贯通二者**，使压缩取舍有据，也让多样视角得以共语。模型由此见微知著，并由众多视角把握全貌。
+  eyebrow: 生成式 AI 与智能体系统研究者
+  thesis: 我在上海交通大学从事 **AI for Science** 研究。我用生成模型探索分子的三维结构，也开发智能体，帮助研究者规划实验。
   portrait_alt: 黄达威
   actions:
-    - { text: "GitHub", href: "https://github.com/H-Dw", icon: github }
-    # 填上链接这几项才会显示，留空则自动隐藏。
-    - { text: "Google Scholar", href: "", icon: scholar }
-    - { text: "ORCID", href: "", icon: orcid }
-    - { text: "LinkedIn", href: "", icon: linkedin }
-
-research:
-  eyebrow: 研究
-  title: 两条主线，一个闭环
-  intro: >-
-    在我的研究中，这一视角形成两条相互衔接的技术路径。**隐空间生成**研究表征如何保留界面几何、耦合关系与构象分布，以及这些表征如何支持生成、评估与推理时搜索。**智能体系统**研究生成与实验工作流如何在迭代决策中协调模型、工具、证据与记忆，使执行过程可验证、状态转换可控、科学推理可追溯。表征界定每个模型可利用的信息，系统协作则将这些局部视角组织为生成、验证、学习与修正的闭环。
-  animation:
-    title: 表征驱动生成与智能体系统
-    aria_label: >-
-      两名小型法师机器人挥动一体化魔法棒，将发光流引入高斯噪声，生成 Rop 蛋白四螺旋同源二聚体的三维卡通结构，随后再溶解回噪声。
-  core_label: 核心工作
-  details_label: 方法贡献
-  tracks:
-    - id: latent
-      numeral: I
-      label: 隐空间生成
-      note: >-
-        可搜索的隐空间为生成、评估与推理时搜索组织结构信息。
-      stages:
-        - id: space
-          title: 统一复合体隐空间协同去噪蛋白质结合物设计
-          subtitle: 统一表征界面几何与靶标–结合蛋白耦合关系
-          tags:
-            - { text: "ICLR 2027 · 审稿中", kind: accent }
-            - { text: "第一作者", kind: accent }
-          question: >-
-            现有结合蛋白设计方法通常独立编码靶标与结合蛋白，因而难以联合建模界面几何与靶标–结合蛋白耦合。诱导契合效应的缺失容易导致生成结构的界面堆积松散、接触效率偏低。
-          insight: >-
-            将靶标–结合蛋白复合体整体投影至**统一隐空间**并协同去噪，在保留界面耦合的同时避免昂贵的坐标空间解码。
-          contributions:
-            - title: 全原子复合体表征
-              text: >-
-                设计互作感知的全原子自编码器，使表征瓶颈同时保留界面几何与靶标–结合蛋白关系拓扑。在 CASP 复合物测试集上，全原子重建达到 **DockQ > 0.90**，显著优于基线。
-            - title: 隐空间协同去噪
-              text: >-
-                靶标与结合蛋白在隐空间同步去噪，使靶标局部构象能够适应结合蛋白，并显式建模诱导契合效应。
-            - title: 隐空间推理阶段搜索
-              text: >-
-                直接对推理阶段的中间隐状态评分与过滤，避免坐标空间解码。推理耗时和显存开销仅为 Complexa 的 **28.7%** 和 **11.6%**，生成可设计性相较原版本提升 **20.8%**。
-            - title: 结合蛋白设计测试验证
-              text: >-
-                生成的结合蛋白在接触效率和结合侧局部堆积密度上均优于主流方法，具有物理上合理的几何形状和有竞争力的复合体界面质量，可作为下游优化的候选起点。
-          metrics:
-            - { value: "> 0.90", label: "CASP 复合物全原子 DockQ" }
-            - { value: "28.7%", label: "相对基线推理耗时" }
-            - { value: "11.6%", label: "相对基线显存开销" }
-            - { value: "+20.8%", label: "可设计性相对原版本提升" }
-
-        - id: signal
-          title: "FANGS：面向融合蛋白设计的片段感知零样本排序"
-          subtitle: 以局部结构兼容度连接候选生成与实验筛选
-          tags:
-            - { text: "Nature Methods · 审稿中", kind: accent }
-            - { text: "第一作者", kind: accent }
-          question: >-
-            生成模型可以快速提出大量融合蛋白候选，有限的实验预算要求在验证前准确排序。ipTM、pTM 等全局置信度与功能读数相关性有限，难以稳定识别高价值候选。
-          insight: >-
-            FANGS 先固定功能态构象，再用片段级结构嵌入刻画模块间的**局部兼容度**。隐空间相似度由此成为零样本排序信号，直接服务于实验优先级决策。
-          contributions:
-            - title: 多模态功能态控制
-              text: >-
-                利用 ESM3 条件生成固定功能状态构象。在融合蛋白测试案例中，ESM3-Template 的结构误差（RMSD）相较 AF3 降低 **39%**。
-            - title: 片段级兼容度排序
-              text: >-
-                以片段级隐空间结构嵌入的相似度构建兼容度评分。相较全局评分，FANGS 与实验读数的 Spearman 相关系数提高 **0.5 以上**。
-            - title: 两项实验案例
-              text: >-
-                将 FANGS 排序用于两个独立抗体工程任务，并以表达与亲和力实验验证入选候选。
-          metrics:
-            - { value: "−39%", label: "结构误差（对比 AlphaFold3）" }
-            - { value: "+0.5", label: "Spearman 相关系数增量" }
-          case_results:
-            label: 实验案例
-            summary: 2 项独立任务 · 均获得成功候选
-            items:
-              - target: Anti-TNF-α Nb
-                task: Nb 人源化
-                outcome: 成功获得人源化 Nb
-                evidence: 可通过筛选现有公开 scaffold 数据库，获得结合亲和力与对应 WT 相当甚至更强的 scaffold
-              - target: Anti-snake-venom Ab
-                task: Ab → humanized Nb 转换
-                outcome: 成功获得 humanized Nb
-                evidence: 可通过筛选现有公开 scaffold 数据库，获得结合亲和力与对应 WT 相当甚至更强的 scaffold
-
-        - id: prior
-          title: Collective Supervision for Unified Biomolecular Conformation and Dynamics Modeling with CoDyna
-          subtitle: 集合监督驱动的生物分子构象与动力学统一建模
-          tags:
-            - { text: "NeurIPS 2026", kind: accent }
-            - { text: "第三作者", kind: accent }
-          question: >-
-            逐样本监督难以直接约束构象集合分布与轨迹转移统计，teacher forcing 又会导致长轨迹生成漂移，因而难以同时实现可靠的构象采样与轨迹生成。
-          insight: >-
-            结合**集合级物理分布监督**与训练期自回归滚动生成，直接匹配构象集合和多时间间隔的帧对分布，并让模型基于自身生成帧进行滚动去噪，统一构象采样与轨迹生成。
-          contributions:
-            - title: Collective Supervision 集合监督
-              text: >-
-                在局部原子距离与二面角构成的 SE(3) 不变观测空间中，以 MMD 匹配构象集合及多时间间隔的帧对分布；ATLAS 无模板消融中，成对构象 RMSD 相关性由 **0.51 提升至 0.68**，RMSF 相关性由 **0.61 提升至 0.71**。
-            - title: Collective Rolling Forcing 轨迹训练
-              text: >-
-                基于模型自身生成帧进行滚动去噪，结合双层 KV 缓存抑制误差累积；统一建模蛋白单体、蛋白–配体与蛋白–蛋白复合体，在 ATLAS 16 个体系的 2,500 帧外推中，末段 Ramachandran/Rotamer 与 Cα 几何有效率分别达 **100% 和 99.41%**。
-          metrics:
-            - { value: "0.51 → 0.68", label: "ATLAS 无模板 · 成对构象 RMSD 相关性" }
-            - { value: "0.61 → 0.71", label: "ATLAS 无模板 · RMSF 相关性" }
-            - { value: "100%", label: "2,500 帧外推末段 · Ramachandran/Rotamer 有效率" }
-            - { value: "99.41%", label: "2,500 帧外推末段 · Cα 几何有效率" }
-
-    - id: agents
-      numeral: II
-      label: 智能体系统
-      note: >-
-        BinderLoop 协调执行状态，使智能体调度、验证与回滚保持可控；EvoSEEK 管理知识状态，使科学证据、实验记忆与假设形成过程保持可追溯。
-      stages:
-        - id: harness
-          title: "BinderLoop：针对蛋白质结合物设计的自进化智能体系统"
-          subtitle: 固定计算预算下的验证器引导生成配置优化
-          tags:
-            - { text: "系统 · 闭环", kind: muted }
-          question: >-
-            现有蛋白质结合物设计通常采用固定的生成–筛选流程。结合蛋白长度、热点残基、过滤阈值、采样预算和局部结构模板等策略变量多由经验设定，难以根据中间质量与失败模式动态更新，因而在困难靶标上浪费计算预算。
-          insight: >-
-            将蛋白质结合物设计建模为**验证器引导的生成配置序列优化问题**。控制器依据当前靶标结构与历史生成轨迹的验证结果，在固定计算预算下持续更新输入约束、采样预算和分支回滚决策。
-          contributions:
-            - title: 自适应推理策略
-              text: >-
-                结合蛋白长度、条件化目标、局部模板、过滤阈值和采样预算均根据每轮结构反馈更新。
-            - title: 验证器引导的搜索控制
-              text: >-
-                构建可回放的闭环 Harness，使用复合奖励函数管理 Advance、Branch、Rollback 和 Stop 决策，避免在质量退化的搜索分支上持续消耗计算预算。
-            - title: 片段模板记忆
-              text: >-
-                将高质量局部界面转化为可检索的片段模板记忆，作为后续轮次的生成约束或配置先验，使局部有效但全局评分不稳定的结构信息能够跨轮复用。经过 8 轮迭代，SC2RBD 和 PD-L1 的最优 ipTM 分别提升 **11%** 和 **12%**，成功重折叠数量分别提升 **7 倍**和 **2.82 倍**。
-          metrics:
-            - { value: "+11% / +12%", label: "两个靶点的最优 ipTM" }
-            - { value: "7× / 2.82×", label: "成功重折叠数量" }
-            - { value: "8", label: "闭环迭代轮数" }
-
-        - id: evoseek
-          title: "EvoSEEK：证据治理型多智能体蛋白定向进化"
-          subtitle: 科学知识–实验记忆双图谱驱动的跨轮决策
-          tags:
-            - { text: "系统 · 多智能体", kind: muted }
-          question: >-
-            定向进化需要在少样本、强上位性和有限实验预算下搜索指数级序列空间。现有方法割裂外部知识与跨轮实验记忆，容易造成证据冲突和重复失败。
-          insight: >-
-            将任务重构为**证据治理的序列决策问题**。科学知识–实验记忆双图谱把外部知识与实验反馈沉淀为可追溯、可复用的决策先验，再由分层多智能体生成、审查并跨轮修订可证伪假设。
-          contributions:
-            - title: 双图谱证据治理
-              text: >-
-                将外部科研证据固化为可追溯的科学知识 KG，并以实验记忆 KG 关联假设与观察。EvidencePack 按来源、时效和选择资格实施证据门控。
-            - title: 分层推理与决策闭环
-              text: >-
-                在 fail-closed 合同下组织理化性质、序列保守性和结构特征三个 Scientist/Critic 通道。Agent-UQ 依据不确定性平衡假设靶向、探索与对照，ReThink 则将验证结果转化为跨轮反思与记忆。
-            - title: 对照与留出集验证
-              text: >-
-                KG memory 的最终 best-seen score 相较 Agent-only 提升 **21%**（Agent-only 相较 baseline 提升 **9%**）；active learning 使第 3 轮 batch mean 相较匹配的 KG-only 设置提升 **63%**。在理化性质、序列保守性与结构特征三证据通道的 KG 运行中，最终 best-seen score 相较初始 best 提升 **39%**。相较匹配的非 RAG 设置，RAG 的留出集 Spearman 提升 **14%**。
-          metrics:
-            - { value: "+21%", label: "KG memory · 最终 best-seen 相较 Agent-only（Agent-only 相较 baseline：+9%）" }
-            - { value: "+63%", label: "Active learning · 第 3 轮 batch mean 相较 KG-only" }
-            - { value: "+39%", label: "三证据通道 KG 运行 · 最终 best-seen 相较初始 best" }
-            - { value: "+14%", label: "RAG · 留出集 Spearman 相较非 RAG" }
-
-projects:
-  eyebrow: AI Agent 产品实践
-  title: 把智能体做成可使用的产品流程
-  intro: >-
-    两项实践分别面向创业内容生成与多人城市决策。除了 Agent 编排，我更关注如何把模糊需求变成结构化状态，并让中间推理、约束与最终产物能被用户理解和调整。
-  ui:
-    gallery_label: Demo 界面截图
-    show_gallery: 展开结果展示
-    hide_gallery: 收起结果展示
-    screenshots_label: 张界面截图
-    expand: 查看大图
-    previous: 上一张
-    next: 下一张
-    close: 关闭
-  items:
-    - id: hackerchain
-      number: "01"
-      name: HackerChain
-      subtitle: 黑客松创业工作流智能体
-      badge: "AI Future 黑客马拉松 · 第 8 名"
-      summary: >-
-        面向创业新手，以多轮 Agent 提取结构化需求，并自动生成商业方案、展示网页、品牌海报与社媒内容，将从创意对话到可发布内容的链路收拢到一个工作区中。
-      facts:
-        - { label: 项目成果, value: "AI Future 黑客马拉松第 8 名" }
-        - { label: 主办单位, value: 北京中关村学院、中关村人工智能研究院 }
-        - { label: 负责模块, value: 结构化需求提取、端到端海报生成 }
-        - { label: 产物链路, value: 商业方案 → 展示网页 → 品牌海报 → 社媒内容 }
-      tags:
-        - Multi-Agent
-        - 需求建模
-        - 内容生成
-        - 视觉产物
-      # 后续将 Demo 文件路径填入 href，页面会自动显示下载按钮。
-      download:
-        href: ""
-        filename: ""
-        label: 下载项目 Demo
-      gallery:
-        - src: assets/demos/hackerchain-workspace.jpg
-          width: 2048
-          height: 1280
-          alt: HackerChain 创意对话与成果展示的双栏工作区
-          caption: 多轮创意对话与成果展示工作区
-        - src: assets/demos/hackerchain-workflow.jpg
-          width: 1280
-          height: 1617
-          alt: HackerChain AI 创业助手的完整页面，展示需求分析、页面构建与社媒发布
-          caption: 从智能对话、分析到社媒发布的端到端流程
-        - src: assets/demos/hackerchain-social-output.jpg
-          width: 1316
-          height: 2832
-          alt: HackerChain 生成的小红书 AI 创业内容移动端页面
-          caption: 面向社交平台的可发布内容产物
-
-    - id: hepai
-      number: "02"
-      name: 合拍成行
-      subtitle: AI Agent 辅助的多人城市活动决策与行动规划系统
-      badge: 独立开发
-      summary: >-
-        面向 2–4 人城市活动，以 Agent 驱动的“心愿牌阵”低负担挖掘需求，按“个人目标–安心边界–路线事实”生成共同解释；通过个性化探问、心愿合成与约束引擎，减少信息拼接并输出可微调路线。
-      facts:
-        - { label: 使用场景, value: "2–4 人城市活动决策" }
-        - { label: 核心流程, value: 心愿牌阵 → 共同解释 → 可微调路线 }
-        - { label: 技术路线, value: 结构化偏好 → 共识合成 → 路线事实核验 → 约束驱动增量重规划 }
-      tags:
-        - 多人决策
-        - 偏好合成
-        - 约束引擎
-        - 可解释路线
-      # 后续将 Demo 文件路径填入 href，页面会自动显示下载按钮。
-      download:
-        href: ""
-        filename: ""
-        label: 下载项目 Demo
-      gallery:
-        - src: assets/demos/hepai-wish-landing.png
-          width: 1440
-          height: 1000
-          alt: 合拍成行城市心愿牌阵首页，可选择同行人数并开始翻牌
-          caption: 用低负担心愿牌阵启动多人决策
-        - src: assets/demos/hepai-personal-deck.png
-          width: 430
-          height: 932
-          alt: 合拍成行移动端个人心愿牌选择页面
-          caption: 个性化探问：先分别表达，避免群体讨论过早收敛
-        - src: assets/demos/hepai-route-options.png
-          width: 1440
-          height: 1000
-          alt: 合拍成行展示三条城市路线与事实核验状态
-          caption: 将共同心愿翻译为三条可比较、可核验的路线
-        - src: assets/demos/hepai-shared-reading.png
-          width: 1440
-          height: 1000
-          alt: 合拍成行共同心愿解读页，展示三种路线与同行者愿望
-          caption: 共同心愿解读：解释相同选择背后的不同原因
-        - src: assets/demos/hepai-action-plan.png
-          width: 1440
-          height: 1000
-          alt: 合拍成行行动计划页，包含场地备选、天气依据与可替换部分
-          caption: 约束变化时只更新必要部分，保留已形成的共识
-
-publications:
-  eyebrow: 成果
-  title: 论文、在审稿件与专利
-  groups:
-    - label: 在审稿件
-      kind: review
-      note: 以下在审稿件以研究内容概述替代正式投稿标题。
-      items:
-        - authors: "**Dawei Huang** et al."
-          title: Co-denoising Binder Design in a Unified Complex Latent Space
-          venue: ICLR 2027
-          role: 第一作者
-          status: 审稿中
-        - authors: "**Dawei Huang** et al."
-          summary: "FANGS: Fragment-Aware Zero-Shot Ranking for Fusion-Protein Design"
-          venue: Nature Methods
-          role: 第一作者
-          status: 审稿中
-        - authors: "Zhu Si, … , **Dawei Huang** et al."
-          summary: Flexible protein complex modeling
-          venue: Nature Communications
-          role: 第四作者
-          status: 审稿中
-    - label: 已发表与已接收
-      kind: published
-      items:
-        - authors: "Kaiwen Cheng, Fandi Wu, **Dawei Huang**, Jun Wu, Jianhua Yao"
-          title: Collective Supervision for Unified Biomolecular Conformation and Dynamics Modeling with CoDyna
-          venue: NeurIPS 2026
-          role: 第三作者
-        - authors: "Jun Wu, Fandi Wu, Xinyuan Zhu, **Dawei Huang**, Kaiwen Cheng, Jianzhu Ma, Fuli Feng, Jianhua Yao"
-          title: "FoldAbS: Repurposing the Protein Folding Model as a Foundation Encoder for Antibody Screening"
-          venue: NeurIPS 2026
-          role: 第四作者
-        - authors: "Tianxu Lv, Yang Xiao, Li Chen, Bing He, Maiyi Zhong, Zihan Feng, Zheyu Hu, Fei Ye, Jiashu Han, Shouzhi Chen, Zhenchao Tang, Jiale Zhou, **Dawei Huang**, Xiaoqing Lian, Jiansong Fan, Yixuan Huang, Chenyi Lei, Dandan Meng, Yuan Liu, Lihua Li, Pengjiang Qian, Jianhua Yao, Kai Miao, Xiao Liu, Xiang Pan"
-          title: "UpTCR: a unified progressive knowledge transfer foundation model for robust T-cell receptor-antigen binding recognition"
-          venue: Nature Communications, 2026
-          doi: 10.1038/s41467-026-78075-x
-        - authors: "Jiaqi Su, Fu V. Song, **Dawei Huang**, Maofu Liao"
-          title: Constructing and characterizing trillion-scale combinatorial chemical library
-          venue: Journal of Cheminformatics, 2026 · Q1
-          role: 第三作者
-          doi: 10.1186/s13321-026-01185-7
-        - authors: "**Dawei Huang**, Guixian Zhong, Shiyang Zhang, Kerui Jiang, Chen Wang, Jian Wu, Bo Wang"
-          title: >-
-            Trichome-Specific Analysis and Weighted Gene Co-Expression Correlation
-            Network Analysis (WGCNA) Reveal Potential Regulation Mechanism of
-            Artemisinin Biosynthesis in *Artemisia annua*
-          venue: International Journal of Molecular Sciences, 2023 · Q1
-          role: 第一作者
-          doi: 10.3390/ijms24108473
-        - authors: "Shiyang Zhang, Huiting Xu, Guixian Zhong, **Dawei Huang**, Kerui Jiang, Jian Wu, Bo Wang"
-          title: >-
-            Promiscuous *Artemisia annua* glycosylphosphatidylinositol-anchored
-            lipid transfer protein 1 (AaLTPG1) promotes terpenoids accumulation
-            in planta
-          venue: Industrial Crops and Products, 2023 · Q1
-          role: 第四作者
-          doi: 10.1016/j.indcrop.2023.117684
-    - label: 专利
-      kind: patent
-      items:
-        - authors: "王波、**黄达威**、钟桂娴"
-          title: 一种青蒿素和多甲氧基黄酮分离装置
-          venue: CN202220443530.3
-          role: 第二发明人
+  - text: 代表论文
+    href: '#publications'
+    icon: doc
+    primary: true
+  - text: GitHub
+    href: https://github.com/H-Dw
+    icon: github
+  - text: 邮箱
+    href: mailto:dawei_huang@163.com
+    icon: mail
 
 background:
-  eyebrow: 经历
+  eyebrow: 教育与研究经历
   positions:
-    - org: 上海交通大学
-      unit: 赵沛霖教授课题组 · 人工智能学院
-      unit_role_size: true
-      role: 研究实习生
-      period: 2026 年 9 月 – 至今
-      logo_image: assets/sjtu.png
-      bullets:
-        - 研究方向：机器学习及其应用（制药 AI）。
-    - org: 腾讯
-      unit: 科学大模型组
-      role: 机器学习研究实习生
-      period: 2025 年 9 月 – 2026 年 7 月
-      logo_image: assets/tencent.png
-      people: "主管：姚建华（腾讯杰出科学家） · 带教：吴凡迪"
-      people_unit_size: true
-      bullets:
-        - >-
-          构建生成式结构设计模型 **PLDesign**。在评测中，其生成结构的可设计性优于架构相近的 Proteina-Complexa（NVIDIA）。
-        - >-
-          参与构建腾讯科学智能体系统（**腾讯健康 BioMed AI 子模块**），负责 MCP 模块搭建。
-        - >-
-          负责 **IgGM** 设计模型的推理工作，该模型在 AIntibody 世界抗体设计大赛中取得 **Top 3**。
-    - org: 南方科技大学
-      unit: 廖茂富（讲席教授）课题组 · 生命科学学院
-      unit_role_size: true
-      role: 硕士，AI for Biology
-      period: 2023 年 9 月 – 2026 年 7 月
-      logo_image: assets/sustech-mark.png
-      bullets:
-        - 研究聚焦于基于空间结构的蛋白质理性设计。
-    - org: 华南农业大学
-      unit: 丁颖创新班 · 双学位
-      role: 软件工程（工学学士）+ 农学（学士）
-      period: 2019 年 9 月 – 2023 年 6 月
-      logo_image: assets/scau.png
-      bullets:
-        - >-
-          GPA 4.21 / 5.00 · 专业排名 **第 3**，获得推免资格。
+  - org: 上海交通大学
+    unit: 人工智能学院 · 赵沛霖课题组
+    role: 研究实习生
+    period: 2026.09 – 至今
+    logo_image: assets/sjtu.png
+    focus: 研究机器学习在药物发现中的应用。
+  - org: 腾讯
+    unit: 科学大模型组
+    role: 机器学习研究实习生
+    period: 2025.09 – 2026.07
+    logo_image: assets/tencent.png
+    focus: 开发分子结构生成模型，并为科研智能体搭建工具接口。
+  - org: 南方科技大学
+    unit: 生命科学学院 · 廖茂富课题组
+    role: 生物学硕士
+    period: 2023.09 – 2026.07
+    logo_image: assets/sustech-mark.png
+    focus: 研究如何利用三维结构进行蛋白质设计。
+  - org: 华南农业大学
+    unit: 丁颖创新班
+    role: 软件工程与农学双学位
+    period: 2019.09 – 2023.06
+    logo_image: assets/scau.png
 
-  toolkit:
-    label: 技术栈
-    groups:
-      - label: 生成建模
-        items:
-          - 隐空间扩散 & Flow Matching
-          - Transformer / DiT
-          - 自编码器表征学习
-          - 联合 / 条件概率路径
-          - LoRA 高效微调
-      - label: 搜索与智能体
-        items:
-          - 推理阶段扩展
-          - 验证器引导的决策闭环
-          - 分支 / 剪枝 / 回滚策略
-          - 多智能体系统与 MCP
-          - 检索与长期记忆
-      - label: 工具
-        items:
-          - { text: Python, icon: python }
-          - { text: PyTorch, icon: pytorch }
-          - { text: Linux, icon: linux }
-          - { text: Git, icon: git }
-          - { text: LaTeX, icon: latex }
-  awards:
-    label: 荣誉奖项
-    items:
-      - { text: "优秀海报奖", org: "华南结构生物学大会" }
-      - { text: "2026 届优秀毕业研究生 · 院十佳毕业生", org: "南方科技大学" }
-      - { text: "特等奖学金", org: "南方科技大学" }
-      - { text: "2023 届优异本科毕业生", org: "华南农业大学" }
+research:
+  eyebrow: 研究方向
+  title: AI for Science
+  intro: 同一个分子可以呈现多种形态。我想知道，生成模型能否捕捉这些变化，智能体又能否帮助研究者判断哪些设计值得优先验证。
+  animation:
+    title: 从噪声到蛋白质结构
+    aria_label: 两名小型法师机器人挥动一体化魔法棒，将发光流引入高斯噪声，生成 Rop 蛋白四螺旋同源二聚体的三维卡通结构，随后再溶解回噪声。
+  tracks:
+  - id: latent
+    numeral: I
+    label: 生成式 AI
+    stages:
+    - id: space
+      name: CoLatent
+      role: 第一作者
+      goal: 探索如何生成在形状上与目标蛋白互补的结合蛋白。
+    - id: signal
+      name: FANGS
+      role: 第一作者
+      goal: 评估融合蛋白候选方案，帮助研究者决定优先验证哪些设计。
+  - id: agents
+    numeral: II
+    label: 智能体系统
+    stages:
+    - id: harness
+      name: BinderLoop
+      role: 独立提出并完成
+      goal: 让智能体在有限的计算预算内判断哪些设计值得继续探索。
+    - id: evoseek
+      name: EvoSEEK
+      role: 独立提出并完成
+      goal: 让智能体结合已有研究和历次实验结果，为下一轮实验提出假设。
 
-  languages:
-    label: 语言
-    text: >-
-      中文（母语）· 英文（CET-6、IELTS 6.0）——可流利阅读与撰写英文论文。
+publications:
+  eyebrow: 学术成果
+  title: 代表论文
+  link_label: 论文
+  selected:
+  - title: Collective Supervision for Unified Biomolecular Conformation and Dynamics Modeling with CoDyna
+    venue: NeurIPS 2026
+    role: 第三作者
+    url: https://neurips.cc/virtual/2026/poster/154861
+  - title: 'UpTCR: a unified progressive knowledge transfer foundation model for robust T-cell receptor-antigen binding recognition'
+    venue: Nature Communications, 2026
+    doi: 10.1038/s41467-026-78075-x
+    role: 合著者
+  - title: Trichome-Specific Analysis and Weighted Gene Co-Expression Correlation Network Analysis (WGCNA) Reveal Potential Regulation Mechanism of Artemisinin Biosynthesis in *Artemisia annua*
+    venue: International Journal of Molecular Sciences, 2023
+    role: 第一作者
+    doi: 10.3390/ijms24108473
+  more_label: 其他论文与专利
+  more:
+  - title: 'FoldAbS: Repurposing the Protein Folding Model as a Foundation Encoder for Antibody Screening'
+    venue: NeurIPS 2026
+    role: 第四作者
+    url: https://neurips.cc/virtual/2026/poster/149721
+  - title: Constructing and characterizing trillion-scale combinatorial chemical library
+    venue: Journal of Cheminformatics, 2026
+    role: 第三作者
+    doi: 10.1186/s13321-026-01185-7
+  - title: Promiscuous *Artemisia annua* glycosylphosphatidylinositol-anchored lipid transfer protein 1 (AaLTPG1) promotes terpenoids accumulation in planta
+    venue: Industrial Crops and Products, 2023
+    role: 第四作者
+    doi: 10.1016/j.indcrop.2023.117684
+  - title: 一种青蒿素和多甲氧基黄酮分离装置
+    venue: CN202220443530.3
+    role: 第二发明人
+  ongoing: 在研工作 · 柔性蛋白复合物建模 · 第四作者
+
+projects:
+  eyebrow: 产品实践
+  title: 智能体应用
+  expand: 查看大图
+  close: 关闭
+  items:
+  - id: hepai
+    name: 合拍成行
+    badge: 独立开发
+    summary: 根据同行者各自的偏好，生成几条可供比较和调整的城市路线。
+    image:
+      src: assets/demos/hepai-route-options.png
+      width: 1440
+      height: 1000
+      alt: 合拍成行展示三条可比较的城市路线
+  - id: hackerchain
+    name: HackerChain
+    badge: AI Future 黑客松 · 团队第 8 名
+    summary: 我为这款创业助手开发了需求提取和品牌海报生成功能。
+    image:
+      src: assets/demos/hackerchain-workflow.jpg
+      width: 1280
+      height: 1617
+      alt: HackerChain 创业助手的对话与营销内容预览
+
+awards:
+  label: 精选荣誉
+  items:
+  - text: 优秀海报奖
+    org: 华南结构生物学大会
+  - text: 2026 届优秀毕业研究生 · 院十佳毕业生
+    org: 南方科技大学
+  - text: 特等奖学金
+    org: 南方科技大学
 
 contact:
   eyebrow: 联系
-  title: 联系方式
-  text: >-
-    我正在寻找生成建模与智能体系统方向的博士机会和工业界研究岗位，欢迎通过邮件交流研究问题或合作机会。
+  title: 研究与合作
+  text: 我正在寻找生成式 AI 与智能体系统方向的博士机会和工业界研究岗位，也欢迎交流 AI for Science 相关研究。
   email_label: 邮箱
   email: dawei_huang@163.com

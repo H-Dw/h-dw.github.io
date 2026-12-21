@@ -1,570 +1,173 @@
-# ---------------------------------------------------------------------------
-# English content. Edit this file to change the site — no HTML needed.
-# Inline markdown (**bold**, *italic*, `code`, [link](url)) works everywhere.
-# site.zh.yml must keep exactly the same structure.
-# ---------------------------------------------------------------------------
-
 meta:
-  title: "Dawei Huang · Latent-based generation & Agentic Systems"
-  description: >-
-    Dawei Huang studies latent representations for protein structure generation
-    and Agentic Systems that coordinate execution and knowledge states, with
-    research experience in the Foundation Model for Science group at Tencent.
-  switch_to: "中文"
-  switch_hint: "Switch to Chinese"
+  skip: Skip to content
+  title: Dawei Huang · Generative AI & Agentic Systems Researcher
+  description: I work on AI for Science at Shanghai Jiao Tong University. I study how generative models represent molecular structures and how AI agents can help researchers choose their next
+    experiment.
+  switch_to: 中文
+  switch_hint: Switch to Chinese
 
 nav:
+  background: Experience
   research: Research
-  projects: Agent products
-  publications: Publications
-  background: Background
+  publications: Papers
+  projects: Products
+  honors: Honors
   contact: Contact
 
 hero:
   name: Dawei Huang
   name_native: 黄达威
-  eyebrow: Latent-based generation · Agentic Systems
+  eyebrow: Generative AI & Agentic Systems Researcher
   thesis: >-
-    I see each model as engaging with the world from a particular perspective. Inwardly, representation
-    gathers complexity until material regularities appear. Outwardly, Agentic Systems
-    let partial views test, correct and coordinate with one another. **Knowledge-guided representation
-    gives both a common form.** It shapes what compression leaves behind and
-    lets plurality disclose the whole.
+    I work on **AI for Science** at Shanghai Jiao Tong University. I use generative models to study molecular structures and build AI agents to help researchers plan experiments.
   portrait_alt: Dawei Huang
   actions:
-    - { text: "GitHub", href: "https://github.com/H-Dw", icon: github }
-    # Fill in a url to make these appear. Leave empty and they stay hidden.
-    - { text: "Google Scholar", href: "", icon: scholar }
-    - { text: "ORCID", href: "", icon: orcid }
-    - { text: "LinkedIn", href: "", icon: linkedin }
+  - text: Selected papers
+    href: '#publications'
+    icon: doc
+    primary: true
+  - text: GitHub
+    href: https://github.com/H-Dw
+    icon: github
+  - text: Email
+    href: mailto:dawei_huang@163.com
+    icon: mail
+
+background:
+  eyebrow: Education and research experience
+  positions:
+  - org: Shanghai Jiao Tong University
+    unit: School of Artificial Intelligence · Peilin Zhao Group
+    role: Research Intern
+    period: Sep 2026 – Present
+    logo_image: assets/sjtu.png
+    focus: I study machine learning for drug discovery.
+  - org: Tencent
+    unit: Foundation Model for Science Group
+    role: Machine Learning Research Intern
+    period: Sep 2025 – Jul 2026
+    logo_image: assets/tencent.png
+    focus: I built a generative model for molecular structures and developed tool interfaces for a scientific AI agent.
+  - org: Southern University of Science and Technology
+    unit: School of Life Sciences · Maofu Liao Group
+    role: M.S. in Biology
+    period: Sep 2023 – Jul 2026
+    logo_image: assets/sustech-mark.png
+    focus: My research focused on structure-based protein design.
+  - org: South China Agricultural University
+    unit: Dingying Innovation Class
+    role: B.Eng. in Software Engineering and B.Sc. in Agronomy
+    period: Sep 2019 – Jun 2023
+    logo_image: assets/scau.png
 
 research:
   eyebrow: Research
-  title: Two tracks, one loop
-  intro: >-
-    In my research, this view takes the form of two connected technical paths.
-    **Latent-based generation** studies how representations preserve interfacial
-    geometry, coupling and conformational distributions, and how they support
-    generation, evaluation and inference-time search. **Agentic Systems**
-    studies how iterative workflows coordinate models, tools, evidence and memory
-    to enable verifiable execution and traceable scientific decisions.
-    Representations define the information available to individual models.
-    System coordination integrates these partial views into a cycle of generation,
-    verification and refinement.
+  title: AI for Science
+  intro: Two questions guide my research. How can a model describe the different shapes a molecule can take? Given several candidates, how can a researcher decide which to test first?
   animation:
-    title: Representation-Guided Generation and Agentic Systems
-    aria_label: >-
-      Two small mage robots wave integrated magic wands and send luminous
-      streams into Gaussian noise, forming a three-dimensional cartoon of the
-      Rop protein four-helix homodimer before it dissolves back into noise.
-  core_label: Core work
-  details_label: Method contributions
+    title: From noise to protein structure
+    aria_label: Two small mage robots wave integrated magic wands and send luminous streams into Gaussian noise, forming a three-dimensional cartoon of the Rop protein four-helix homodimer before
+      it dissolves back into noise.
   tracks:
-    - id: latent
-      numeral: I
-      label: Latent-based generation
-      note: >-
-        A searchable latent space organizes structural information for generation,
-        evaluation and inference-time search.
-      stages:
-        - id: space
-          title: Co-denoising Binder Design in a Unified Complex Latent Space
-          subtitle: Jointly representing interface geometry and target–binder coupling
-          tags:
-            - { text: "ICLR 2027 · under review", kind: accent }
-            - { text: "First author", kind: accent }
-          question: >-
-            Mainstream binder-design methods encode targets and binders
-            independently, preventing joint modeling of interfacial geometry and
-            target–binder coupling. The resulting omission of induced-fit effects
-            often produces binders with loose interfacial packing and inefficient
-            contacts.
-          insight: >-
-            Project the entire target–binder complex into a **unified latent
-            space** and jointly denoise both components, preserving interfacial
-            coupling while avoiding expensive coordinate-space decoding.
-          contributions:
-            - title: All-atom complex representation
-              text: >-
-                Designed an interaction-aware all-atom autoencoder whose bottleneck
-                preserves both interfacial geometry and target–binder relational
-                topology. Achieved all-atom reconstruction **DockQ > 0.90** on a
-                CASP complex benchmark, substantially outperforming the baseline.
-            - title: Latent co-denoising
-              text: >-
-                Jointly denoised the target and binder in latent space, allowing
-                the target's local conformation to adapt to the binder and
-                explicitly modeling induced fit.
-            - title: Inference-time search in latent space
-              text: >-
-                Scored and filtered intermediate latent states directly without
-                coordinate-space decoding. Reduced inference time and GPU memory
-                usage to **28.7%** and **11.6%** of Complexa, respectively, while
-                improving designability by **20.8%** over the previous version.
-            - title: Benchmark validation
-              text: >-
-                Generated binders outperformed baseline methods in contact
-                efficiency and local interfacial packing density, producing
-                physically plausible geometries and competitive complex-interface
-                quality.
-          metrics:
-            - { value: "> 0.90", label: "All-atom DockQ, CASP complexes" }
-            - { value: "28.7%", label: "Inference time relative to baseline" }
-            - { value: "11.6%", label: "GPU memory relative to baseline" }
-            - { value: "+20.8%", label: "Designability gain over the previous version" }
-
-        - id: signal
-          title: "FANGS: Fragment-Aware Zero-Shot Ranking for Fusion-Protein Design"
-          subtitle: Using local structural compatibility to prioritize candidates for wet-lab validation
-          tags:
-            - { text: "Nature Methods · under review", kind: accent }
-            - { text: "First author", kind: accent }
-          question: >-
-            Generative models produce more fusion-protein candidates than
-            wet-lab budgets can test. Candidate selection needs a ranking signal
-            that tracks function; global confidence measures such as ipTM and
-            pTM show limited correlation with experimental readouts.
-          insight: >-
-            FANGS first fixes the functional-state conformation, then uses
-            fragment-level structural embeddings to model **local compatibility**
-            between modules. Latent similarity becomes a zero-shot ranking signal
-            that connects candidate generation with wet-lab prioritization.
-          contributions:
-            - title: Functional-state control
-              text: >-
-                Used conditional ESM3 generation to fix functional-state
-                conformations. On fusion-protein test cases, ESM3-Template reduced
-                structural error (RMSD) by **39%** relative to AF3.
-            - title: Fragment-level compatibility ranking
-              text: >-
-                Built the compatibility score from similarities between
-                fragment-level latent structural embeddings. Relative to global
-                scores, FANGS increased Spearman correlation with experimental
-                readouts by **more than 0.5**.
-            - title: Two wet-lab case studies
-              text: >-
-                Applied FANGS ranking to two independent antibody-engineering
-                tasks and validated shortlisted candidates with expression and
-                affinity assays.
-          metrics:
-            - { value: "−39%", label: "Structural error relative to AlphaFold3" }
-            - { value: "+0.5", label: "Spearman correlation gain" }
-          case_results:
-            label: Wet-lab cases
-            summary: 2 independent tasks · both yielded successful candidates
-            items:
-              - target: Anti-TNF-alpha Nb
-                task: Nb humanization
-                outcome: Humanized Nb obtained
-                evidence: Screening publicly available scaffold databases can identify scaffolds with binding affinities comparable to or stronger than those of their corresponding wild-type (WT) counterparts
-              - target: Anti-snake-venom Ab
-                task: Ab-to-humanized-Nb conversion
-                outcome: Humanized Nb obtained
-                evidence: Screening publicly available scaffold databases can identify scaffolds with binding affinities comparable to or stronger than those of their corresponding wild-type (WT) counterparts
-
-        - id: prior
-          title: Collective Supervision for Unified Biomolecular Conformation and Dynamics Modeling with CoDyna
-          subtitle: Unifying conformation sampling and trajectory generation through collective supervision
-          tags:
-            - { text: "NeurIPS 2026", kind: accent }
-            - { text: "Third author", kind: accent }
-          question: >-
-            Per-sample supervision does not directly constrain conformational
-            ensemble distributions or trajectory transition statistics, while
-            teacher forcing leads to drift in long generated trajectories.
-            These limitations hinder reliable conformation sampling and
-            trajectory generation within a unified model.
-          insight: >-
-            Combine **ensemble-level supervision of physical distributions**
-            with autoregressive rollout during training. Match conformational
-            ensembles and frame-pair distributions across multiple time intervals,
-            and denoise rolling trajectories conditioned on the model's own
-            generated frames to unify conformation sampling and trajectory generation.
-          contributions:
-            - title: Collective Supervision
-              text: >-
-                Matched conformational ensemble and multi-interval frame-pair
-                distributions with MMD in an SE(3)-invariant observation space
-                of local atomic distances and dihedral angles. In the template-free
-                ATLAS ablation, pairwise conformational RMSD correlation improved
-                from **0.51 to 0.68**, and RMSF correlation from **0.61 to 0.71**.
-            - title: Collective Rolling Forcing
-              text: >-
-                Performed rolling denoising on model-generated frames, using a
-                two-level KV cache to limit error accumulation. Unified modeling
-                of protein monomers, protein–ligand complexes and protein–protein
-                complexes. Across 16 ATLAS systems extrapolated to 2,500 frames,
-                late-stage Ramachandran/Rotamer and Cα geometry validity reached
-                **100% and 99.41%**, respectively.
-          metrics:
-            - { value: "0.51 → 0.68", label: "Template-free ATLAS · pairwise conformational RMSD correlation" }
-            - { value: "0.61 → 0.71", label: "Template-free ATLAS · RMSF correlation" }
-            - { value: "100%", label: "Late-stage Ramachandran/Rotamer validity · 2,500-frame extrapolation" }
-            - { value: "99.41%", label: "Late-stage Cα geometry validity · 2,500-frame extrapolation" }
-
-    - id: agents
-      numeral: II
-      label: Agentic Systems
-      note: >-
-        BinderLoop coordinates execution state, keeping agent scheduling, verification
-        and rollback controllable. EvoSEEK manages knowledge state, keeping
-        scientific evidence, experimental memory and hypothesis formation traceable.
-      stages:
-        - id: harness
-          title: "BinderLoop: Self-improvement Harness for Protein Binder Design"
-          subtitle: Verifier-guided generator-configuration optimization under a fixed compute budget
-          tags:
-            - { text: "System · closed loop", kind: muted }
-          question: >-
-            Existing binder-design workflows often rely on one-shot, large-scale
-            sampling and filtering. Strategy variables such as binder length,
-            hotspot conditioning, filtering thresholds, sampling budget and local
-            structural templates are commonly set heuristically, wasting compute
-            on degrading branches for difficult targets.
-          insight: >-
-            Formulate protein binder design as **verifier-guided sequential
-            optimization of generator configurations**. At each round, the
-            controller updates input constraints, sampling budgets and
-            branch/rollback decisions from observed structural rewards under a
-            fixed compute budget.
-          contributions:
-            - title: Strategy-level active learning
-              text: >-
-                Built a multi-agent closed-loop harness that orchestrates parameter
-                configuration, job execution, result evaluation and configuration
-                updates. Introduced a composite reward and Advance/Rollback branch
-                control to prevent linear progression along degrading branches.
-            - title: Fragment-template memory
-              text: >-
-                Used LLM-based structural reasoning to identify reusable local
-                interface fragments for subsequent rounds, retaining useful motifs
-                when global scores were unstable.
-            - title: LLM-guided self-correction
-              text: >-
-                Introduced failure-mode attribution and feedback-driven strategy
-                adaptation. Across eight iterations, best ipTM improved by **11%**
-                for SC2RBD and **12%** for PD-L1, while successful refolds
-                increased **7-fold** and **2.82-fold**, respectively.
-          metrics:
-            - { value: "+11% / +12%", label: "Best ipTM on two targets" }
-            - { value: "7× / 2.82×", label: "Successful refolds" }
-            - { value: "8", label: "Closed-loop rounds" }
-
-        - id: evoseek
-          title: "EvoSEEK: Evidence-Governed Multi-Agent Protein Directed Evolution"
-          subtitle: Cross-round decisions driven by scientific-knowledge and experimental-memory graphs
-          tags:
-            - { text: "System · multi-agent", kind: muted }
-          question: >-
-            Directed evolution must search an exponential sequence space under
-            sparse labels, strong epistasis and fixed assay budgets. Existing
-            methods separate external knowledge from cross-round experimental
-            memory, creating evidence conflicts and repeated failures.
-          insight: >-
-            Treat the task as an **evidence-governed sequential decision
-            process**. Coupled scientific-knowledge and experimental-memory
-            graphs turn external evidence and cross-round observations into
-            traceable, reusable priors for hierarchical agents to generate,
-            critique and revise falsifiable mutation hypotheses.
-          contributions:
-            - title: Dual-graph evidence governance
-              text: >-
-                Encoded frozen external scientific evidence in a traceable
-                scientific-knowledge KG and linked hypotheses to observations
-                through an experimental-memory KG. Enforced source, temporal and
-                selection-eligibility gates through EvidencePack.
-            - title: Hierarchical reasoning and decision loop
-              text: >-
-                Separated reasoning into physicochemical, conservation and
-                structure Scientist/Critic channels under fail-closed contracts.
-                Agent-UQ balanced hypothesis targeting, exploration and controls,
-                while ReThink converted validation results into cross-round
-                reflection and memory.
-            - title: Controlled and held-out validation
-              text: >-
-                KG memory raised the final best-seen score by **21%** over
-                Agent-only (itself **9%** over baseline), while active learning
-                raised the Round-3 batch mean by **63%** over the matched KG-only
-                setting. Within the KG run using physicochemical, conservation and
-                structural evidence channels, the final best-seen score was **39%**
-                above the initial best. Against the matched non-RAG setting, RAG
-                improved held-out Spearman by **14%**.
-          metrics:
-            - { value: "+21%", label: "KG memory · final best-seen vs Agent-only (Agent-only vs baseline: +9%)" }
-            - { value: "+63%", label: "Active learning · Round-3 batch mean vs KG-only" }
-            - { value: "+39%", label: "Three-channel KG run · final best-seen vs initial best" }
-            - { value: "+14%", label: "RAG · held-out Spearman vs non-RAG" }
-
-projects:
-  eyebrow: AI agent product practice
-  title: Turning agent systems into usable product workflows
-  intro: >-
-    These two projects apply agent orchestration to startup content production
-    and small-group city planning. Beyond orchestration itself, I focus on
-    translating ambiguous intent into structured state, then making intermediate
-    reasoning, constraints and outputs understandable and adjustable to users.
-  ui:
-    gallery_label: Demo interface screenshots
-    show_gallery: Show result gallery
-    hide_gallery: Hide result gallery
-    screenshots_label: interface screenshots
-    expand: View full size
-    previous: Previous image
-    next: Next image
-    close: Close
-  items:
-    - id: hackerchain
-      number: "01"
-      name: HackerChain
-      subtitle: Hackathon startup workflow agent
-      badge: "AI Future Hackathon · 8th place"
-      summary: >-
-        Built for first-time founders, HackerChain uses multi-round agents to
-        extract structured requirements and generate a business plan, showcase
-        webpage, brand poster and social content within one workspace—closing
-        the loop from an initial conversation to publishable output.
-      facts:
-        - { label: Outcome, value: "8th place, AI Future Hackathon" }
-        - { label: Organizers, value: "Beijing Zhongguancun Academy (北京中关村学院) · Zhongguancun Institute of Artificial Intelligence (中关村人工智能研究院)" }
-        - { label: Contribution, value: Structured requirement extraction and end-to-end poster generation }
-        - { label: Output chain, value: Business plan → showcase page → brand poster → social content }
-      tags:
-        - Multi-agent
-        - Requirement modeling
-        - Content generation
-        - Visual output
-      # Add a demo-file path to href later; the download button appears automatically.
-      download:
-        href: ""
-        filename: ""
-        label: Download project demo
-      gallery:
-        - src: assets/demos/hackerchain-workspace.jpg
-          width: 2048
-          height: 1280
-          alt: HackerChain two-column workspace with an ideation conversation and generated results
-          caption: Multi-round ideation conversation and generated-results workspace
-        - src: assets/demos/hackerchain-workflow.jpg
-          width: 1280
-          height: 1617
-          alt: Full HackerChain AI startup assistant page with requirement analysis, page building and social publishing
-          caption: End-to-end flow from agent conversation and analysis to social publishing
-        - src: assets/demos/hackerchain-social-output.jpg
-          width: 1316
-          height: 2832
-          alt: Mobile Xiaohongshu post generated by HackerChain for an AI startup concept
-          caption: A publishable social-media content output
-
-    - id: hepai
-      number: "02"
-      name: HePai · 合拍成行
-      subtitle: Multi-person city activity decision and action-planning agent
-      badge: Independently developed
-      summary: >-
-        Designed for city outings of two to four people, HePai uses an agent-led
-        wish-deck to uncover preferences with low social overhead. It constructs
-        a shared reading across personal goals, comfort boundaries and route
-        facts, then combines personalized prompts, wish synthesis and a
-        constraint engine to produce an adjustable itinerary.
-      facts:
-        - { label: Scenario, value: "City activity decisions for 2–4 people" }
-        - { label: Core flow, value: Wish deck → shared reading → adjustable route }
-        - { label: Technical path, value: "Structured preferences → consensus synthesis → route fact-checking → constraint-driven incremental replanning" }
-      tags:
-        - Group decision-making
-        - Preference synthesis
-        - Constraint engine
-        - Explainable itinerary
-      # Add a demo-file path to href later; the download button appears automatically.
-      download:
-        href: ""
-        filename: ""
-        label: Download project demo
-      gallery:
-        - src: assets/demos/hepai-wish-landing.png
-          width: 1440
-          height: 1000
-          alt: HePai city wish-deck landing page with party-size selection and a start button
-          caption: Start a group decision with a low-friction wish deck
-        - src: assets/demos/hepai-personal-deck.png
-          width: 430
-          height: 932
-          alt: HePai mobile personal wish-deck selection screen
-          caption: Personalized prompts let each person answer before the group converges
-        - src: assets/demos/hepai-route-options.png
-          width: 1440
-          height: 1000
-          alt: HePai interface showing three city-route options and research verification status
-          caption: Translate shared wishes into three comparable, verifiable routes
-        - src: assets/demos/hepai-shared-reading.png
-          width: 1440
-          height: 1000
-          alt: HePai shared-wish reading with three route moods and participant preferences
-          caption: Explain the different reasons behind overlapping route choices
-        - src: assets/demos/hepai-action-plan.png
-          width: 1440
-          height: 1000
-          alt: HePai action plan with venue fallback, weather evidence and replaceable segments
-          caption: Update only what a changed constraint requires while preserving consensus
+  - id: latent
+    numeral: I
+    label: Generative AI
+    stages:
+    - id: space
+      name: CoLatent
+      role: First author
+      goal: I study how to generate proteins that fit the surface of a target protein.
+    - id: signal
+      name: FANGS
+      role: First author
+      goal: I evaluate fusion protein designs to help researchers prioritize candidates for testing.
+  - id: agents
+    numeral: II
+    label: Agentic Systems
+    stages:
+    - id: harness
+      name: BinderLoop
+      role: Conceived and built independently
+      goal: The agent identifies which designs merit further exploration within a fixed computing budget.
+    - id: evoseek
+      name: EvoSEEK
+      role: Conceived and built independently
+      goal: AI agents draw on published research and past results to propose hypotheses for the next experiment.
 
 publications:
   eyebrow: Publications
-  title: Papers, preprints and patents
-  groups:
-    - label: Manuscripts under review
-      kind: review
-      note: Entries below describe the research focus in place of the submitted manuscript titles.
-      items:
-        - authors: "**Dawei Huang** et al."
-          title: Co-denoising Binder Design in a Unified Complex Latent Space
-          venue: ICLR 2027
-          role: First author
-          status: Under review
-        - authors: "**Dawei Huang** et al."
-          summary: "FANGS: Fragment-Aware Zero-Shot Ranking for Fusion-Protein Design"
-          venue: Nature Methods
-          role: First author
-          status: Under review
-        - authors: "Zhu Si, … , **Dawei Huang** et al."
-          summary: Flexible modeling of protein complexes
-          venue: Nature Communications
-          role: Fourth author
-          status: Under review
-    - label: Published and accepted
-      kind: published
-      items:
-        - authors: "Kaiwen Cheng, Fandi Wu, **Dawei Huang**, Jun Wu, Jianhua Yao"
-          title: Collective Supervision for Unified Biomolecular Conformation and Dynamics Modeling with CoDyna
-          venue: NeurIPS 2026
-          role: Third author
-        - authors: "Jun Wu, Fandi Wu, Xinyuan Zhu, **Dawei Huang**, Kaiwen Cheng, Jianzhu Ma, Fuli Feng, Jianhua Yao"
-          title: "FoldAbS: Repurposing the Protein Folding Model as a Foundation Encoder for Antibody Screening"
-          venue: NeurIPS 2026
-          role: Fourth author
-        - authors: "Tianxu Lv, Yang Xiao, Li Chen, Bing He, Maiyi Zhong, Zihan Feng, Zheyu Hu, Fei Ye, Jiashu Han, Shouzhi Chen, Zhenchao Tang, Jiale Zhou, **Dawei Huang**, Xiaoqing Lian, Jiansong Fan, Yixuan Huang, Chenyi Lei, Dandan Meng, Yuan Liu, Lihua Li, Pengjiang Qian, Jianhua Yao, Kai Miao, Xiao Liu, Xiang Pan"
-          title: "UpTCR: a unified progressive knowledge transfer foundation model for robust T-cell receptor-antigen binding recognition"
-          venue: Nature Communications, 2026
-          doi: 10.1038/s41467-026-78075-x
-        - authors: "Jiaqi Su, Fu V. Song, **Dawei Huang**, Maofu Liao"
-          title: Constructing and characterizing trillion-scale combinatorial chemical library
-          venue: Journal of Cheminformatics, 2026 · Q1
-          role: Third author
-          doi: 10.1186/s13321-026-01185-7
-        - authors: "**Dawei Huang**, Guixian Zhong, Shiyang Zhang, Kerui Jiang, Chen Wang, Jian Wu, Bo Wang"
-          title: >-
-            Trichome-Specific Analysis and Weighted Gene Co-Expression Correlation
-            Network Analysis (WGCNA) Reveal Potential Regulation Mechanism of
-            Artemisinin Biosynthesis in *Artemisia annua*
-          venue: International Journal of Molecular Sciences, 2023 · Q1
-          role: First author
-          doi: 10.3390/ijms24108473
-        - authors: "Shiyang Zhang, Huiting Xu, Guixian Zhong, **Dawei Huang**, Kerui Jiang, Jian Wu, Bo Wang"
-          title: >-
-            Promiscuous *Artemisia annua* glycosylphosphatidylinositol-anchored
-            lipid transfer protein 1 (AaLTPG1) promotes terpenoids accumulation
-            in planta
-          venue: Industrial Crops and Products, 2023 · Q1
-          role: Fourth author
-          doi: 10.1016/j.indcrop.2023.117684
-    - label: Patent
-      kind: patent
-      items:
-        - authors: "Bo Wang, **Dawei Huang**, Guixian Zhong"
-          title: Separation device for artemisinin and polymethoxyflavones
-          venue: CN202220443530.3
-          role: Second inventor
+  title: Selected papers
+  link_label: Paper
+  selected:
+  - title: Collective Supervision for Unified Biomolecular Conformation and Dynamics Modeling with CoDyna
+    venue: NeurIPS 2026
+    role: Third author
+    url: https://neurips.cc/virtual/2026/poster/154861
+  - title: 'UpTCR: a unified progressive knowledge transfer foundation model for robust T-cell receptor-antigen binding recognition'
+    venue: Nature Communications, 2026
+    doi: 10.1038/s41467-026-78075-x
+    role: Co-author
+  - title: Trichome-Specific Analysis and Weighted Gene Co-Expression Correlation Network Analysis (WGCNA) Reveal Potential Regulation Mechanism of Artemisinin Biosynthesis in *Artemisia annua*
+    venue: International Journal of Molecular Sciences, 2023
+    role: First author
+    doi: 10.3390/ijms24108473
+  more_label: Other papers and patent
+  more:
+  - title: 'FoldAbS: Repurposing the Protein Folding Model as a Foundation Encoder for Antibody Screening'
+    venue: NeurIPS 2026
+    role: Fourth author
+    url: https://neurips.cc/virtual/2026/poster/149721
+  - title: Constructing and characterizing trillion-scale combinatorial chemical library
+    venue: Journal of Cheminformatics, 2026
+    role: Third author
+    doi: 10.1186/s13321-026-01185-7
+  - title: Promiscuous *Artemisia annua* glycosylphosphatidylinositol-anchored lipid transfer protein 1 (AaLTPG1) promotes terpenoids accumulation in planta
+    venue: Industrial Crops and Products, 2023
+    role: Fourth author
+    doi: 10.1016/j.indcrop.2023.117684
+  - title: Separation device for artemisinin and polymethoxyflavones
+    venue: CN202220443530.3
+    role: Second inventor
+  ongoing: Ongoing work · Flexible protein complex modeling · Fourth author
 
-background:
-  eyebrow: Background
-  positions:
-    - org: Shanghai Jiao Tong University
-      unit: Prof. Peilin Zhao's group · School of Artificial Intelligence
-      unit_role_size: true
-      role: Research intern
-      period: Sep 2026 – Present
-      logo_image: assets/sjtu.png
-      bullets:
-        - "Research focus: machine learning and its applications (AI for drug discovery)."
-    - org: Tencent
-      unit: Foundation Model for Science group
-      role: Machine learning research intern
-      period: Sep 2025 – Jul 2026
-      logo_image: assets/tencent.png
-      people: "Supervisor: Jianhua Yao (Tencent Distinguished Scientist) · Internship mentor: Fandi Wu"
-      people_unit_size: true
-      bullets:
-        - >-
-          Built **PLDesign**, a generative structure design model. In our
-          evaluation, its generated structures achieved higher designability
-          than those from the architecturally comparable Proteina-Complexa
-          (NVIDIA).
-        - >-
-          Contributed to Tencent's scientific agent system (the **Tencent Health
-          BioMed AI submodule**) and was responsible for building its MCP module.
-        - >-
-          Led the inference work for the **IgGM** design model, which placed
-          **top 3** in the AIntibody global antibody design challenge.
-    - org: Southern University of Science and Technology
-      unit: Maofu Liao group (Chair Professor) · School of Life Sciences
-      unit_role_size: true
-      role: M.S. in AI for Biology
-      period: Sep 2023 – Jul 2026
-      logo_image: assets/sustech-mark.png
-      bullets:
-        - Research focused on structure-based rational protein design.
-    - org: South China Agricultural University
-      unit: Dingying Innovation Class · dual-degree program
-      role: B.Eng. in Software Engineering + B.Sc. in Agronomy
-      period: Sep 2019 – Jun 2023
-      logo_image: assets/scau.png
-      bullets:
-        - >-
-          GPA 4.21 / 5.00 · ranked **3rd** in the programme and received a
-          recommendation for postgraduate admission.
+projects:
+  eyebrow: Products
+  title: AI agents in practice
+  expand: Enlarge image
+  close: Close
+  items:
+  - id: hepai
+    name: HePai · 合拍成行
+    badge: Solo project
+    summary: I built a planning assistant that turns individual preferences into city itineraries a group can compare and adjust.
+    image:
+      src: assets/demos/hepai-route-options.png
+      width: 1440
+      height: 1000
+      alt: HePai comparing three itineraries for a group outing
+  - id: hackerchain
+    name: HackerChain
+    badge: AI Future Hackathon · Team placed 8th
+    summary: For this startup assistant, I built the features that extract requirements from conversations and generate brand posters.
+    image:
+      src: assets/demos/hackerchain-workflow.jpg
+      width: 1280
+      height: 1617
+      alt: HackerChain showing the conversation and a preview of a marketing post
 
-  toolkit:
-    label: Toolkit
-    groups:
-      - label: Generative modeling
-        items:
-          - Latent diffusion & flow matching
-          - Transformer / DiT
-          - Autoencoder representation learning
-          - Joint / conditional probability paths
-          - LoRA adaptation
-      - label: Search & agents
-        items:
-          - Inference-time scaling
-          - Verifier-guided decision loops
-          - Branch, prune & rollback policies
-          - Multi-agent systems & MCP
-          - Retrieval and long-term memory
-      - label: Stack
-        items:
-          - { text: Python, icon: python }
-          - { text: PyTorch, icon: pytorch }
-          - { text: Linux, icon: linux }
-          - { text: Git, icon: git }
-          - { text: LaTeX, icon: latex }
-  awards:
-    label: Awards
-    items:
-      - { text: "Outstanding Poster Award", org: "South China Structural Biology Conference" }
-      - { text: "Outstanding Graduate Student 2026 · Top-10 Graduate of the School", org: "SUSTech" }
-      - { text: "Special-Class Scholarship (highest tier)", org: "SUSTech" }
-      - { text: "Outstanding Graduate, Class of 2023", org: "South China Agricultural University" }
-
-  languages:
-    label: Languages
-    text: >-
-      Chinese (native) · English (CET-6, IELTS 6.0) · Academic reading and
-      writing proficiency.
+awards:
+  label: Selected honors
+  items:
+  - text: Outstanding Poster Award
+    org: South China Structural Biology Conference
+  - text: Outstanding Graduate Student 2026 · Top-10 Graduate of the School
+    org: SUSTech
+  - text: Special-Class Scholarship (highest tier)
+    org: SUSTech
 
 contact:
   eyebrow: Contact
   title: Get in touch
-  text: >-
-    I am seeking PhD and industry research opportunities in generative modeling
-    and Agentic Systems. I welcome research and collaboration inquiries by email.
+  text: I am exploring PhD and industry research opportunities in generative AI and agentic systems. I welcome conversations about AI for Science.
   email_label: Email
   email: dawei_huang@163.com
