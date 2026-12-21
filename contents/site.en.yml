@@ -1,6 +1,6 @@
 meta:
   skip: Skip to content
-  title: Dawei Huang · Generative AI & Agentic Systems Researcher
+  title: Dawei Huang
   description: Dawei Huang studies generative AI and agentic systems, with a focus on knowledge-guided representations for science.
   switch_to: 中文
   switch_hint: Switch to Chinese
@@ -16,7 +16,6 @@ nav:
 hero:
   name: Dawei Huang
   name_native: 黄达威
-  eyebrow: Generative AI & Agentic Systems Researcher
   thesis: >-
     I see each model as engaging with the world from a particular perspective. Inwardly, representation
     gathers complexity until material regularities appear. Outwardly, Agentic Systems

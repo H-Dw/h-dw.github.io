@@ -367,18 +367,9 @@ html[data-lang="zh"] .brand {
 }
 
 
-.hero-eyebrow {
-  margin: 14px 0 12px;
-  color: var(--alpen);
-  font-size: clamp(1.1rem, 1.75vw, 1.4rem);
-  font-weight: 600;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
 .hero-thesis {
   max-width: 40rem;
-  margin: 0;
+  margin: 18px 0 0;
   color: var(--ink-2);
   font-size: 1.04rem;
   line-height: 1.72;
@@ -950,11 +941,9 @@ body:has(.demo-lightbox[open]) { overflow: hidden; }
   }
   .hero-grid { grid-template-columns: clamp(92px, 26vw, 134px) 1fr; gap: 12px 20px; }
   .hero-text { display: contents; }
-  .hero-profile { grid-row: span 2; }
-  .hero-name { align-self: end; gap: 2px 12px; }
+  .hero-name { align-self: center; gap: 2px 12px; }
   .hero-name-main { font-size: clamp(1.6rem, 7.4vw, 2.25rem); }
   .hero-name-alt { font-size: 0.94rem; }
-  .hero-eyebrow { color: #793f46; margin: 0; font-size: 1rem; align-self: start; }
   .hero-thesis, .hero-actions { grid-column: 1 / -1; margin-top: 10px; }
   .hero-thesis { font-size: 1rem; }
   .act { gap: 6px; padding: 9px 12px; }
@@ -978,7 +967,6 @@ body:has(.demo-lightbox[open]) { overflow: hidden; }
 @media (max-width: 360px) {
   .act { padding-inline: 9px; }
   .act svg { display: none; }
-  .hero-eyebrow { font-size: 0.9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
