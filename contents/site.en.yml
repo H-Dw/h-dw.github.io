@@ -99,7 +99,6 @@ research:
 
 publications:
   title: Publications
-  link_label: Paper
   submissions_title: Submitted Manuscripts
   submissions_note: Only the main research topics are shown.
   published_title: Published Works
@@ -137,7 +136,6 @@ publications:
   - title: 'IgGM2: An All-Atom Foundation Model for Adaptive Immune Receptor Design'
     venue: ICLR 2027
     url: https://openreview.net/forum?id=9mb62g4ySq
-    link_label: OpenReview
     authors: Jian Ma, Fandi Wu, …, **Dawei Huang**, …, Junchi Yan
   - title: Promiscuous *Artemisia annua* glycosylphosphatidylinositol-anchored lipid transfer protein 1 (AaLTPG1) promotes terpenoids accumulation in planta
     venue: Industrial Crops and Products, 2023

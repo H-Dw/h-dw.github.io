@@ -701,7 +701,6 @@ html[lang="zh-CN"] .hero-thesis { text-wrap: balance; }
 .publist h4 { font-size: 1.05rem; font-weight: 600; line-height: 1.45; margin: 0; }
 .publist a { color: var(--ink); }
 .publist a:hover { color: var(--glacier); }
-.paper-link { font: 0.8rem var(--font-mono); color: var(--glacier); white-space: nowrap; }
 .publist p { font-size: 0.9rem; color: var(--slate); margin: 6px 0 0; }
 .publist p strong { color: var(--ink-2); }
 .publist .separator { padding-inline: 4px; }

@@ -126,11 +126,9 @@
     function list(items) {
       return '<ol class="publist">' + items.map(function (paper) {
         var href = paper.doi ? "https://doi.org/" + paper.doi : paper.url;
-        var label = paper.doi ? "DOI" : paper.link_label || pubs.link_label;
         var title = md(paper.title);
         if (href) {
-          title = '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + title +
-            ' <span class="paper-link">' + esc(label) + ' ↗</span></a>';
+          title = '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + title + '</a>';
         }
         return '<li><div><h4>' + title + '</h4><p>' + esc(paper.venue) +
           ' <span class="separator">·</span> ' + md(paper.authors) + '</p></div></li>';
@@ -215,7 +213,7 @@
   }
 
   function load(lang) {
-    return fetch("contents/site." + lang + ".yml?v=20261221-9", { cache: "no-cache" })
+    return fetch("contents/site." + lang + ".yml?v=20261221-10", { cache: "no-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.text();
