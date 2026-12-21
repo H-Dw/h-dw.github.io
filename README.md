@@ -30,8 +30,7 @@ Once GitHub Pages is enabled, the site is available at
     ├── hero-bg.jpg         hero background, Jade Dragon Snow Mountain at dawn
     ├── hero-bg-alt.jpg     spare background (blue hour), swap in if preferred
     ├── scau.png / sustech-mark.png / tencent.png
-    ├── favicon.svg / .ico
-    └── cv/                 CV PDFs linked from the hero buttons
+    └── favicon.svg / .ico
 ```
 
 **To change what the site says, edit `contents/site.en.yml` and
@@ -79,9 +78,8 @@ project in both language files. Optionally set `download.filename`. An empty
 the right where no type is set — if you change the photo, check
 `.hero-photo img { object-position }` and the `transform: scaleX(-1)`.
 
-**Update the CV.** Overwrite the PDFs in `assets/cv/`, keeping the filenames.
-The download controls are currently commented out in `hero.actions`; uncomment
-the matching entries in both language files when they are ready to publish.
+**Privacy.** Keep personal documents outside this public site. A file in the
+published tree remains accessible even when it has no link on the page.
 
 ## Previewing locally
 

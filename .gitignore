@@ -14,3 +14,9 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+.playwright-cli/
+output/playwright/
+
+# Private documents stay outside the published tree
+/assets/cv/
+*.pdf

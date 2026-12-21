@@ -26,10 +26,6 @@ hero:
     在我看来，模型理解世界有内外两条相通的路径，这让我想到《中庸》所说的“致广大而尽精微”。向内，表征收束复杂现象，直至物质交互的规律浮现。向外，不同模型各见一隅，智能体系统让这些视角相互检验、校正并协同工作。**知识驱动的表征贯通二者**，使压缩取舍有据，也让多样视角得以共语。模型由此见微知著，并由众多视角把握全貌。
   portrait_alt: 黄达威
   actions:
-    # 邮件与简历下载暂时停用。需要恢复时取消下面三行的注释。
-    # - { text: "邮件", href: "mailto:dawei_huang@163.com", icon: mail, primary: true }
-    # - { text: "简历（中文）", href: "assets/cv/Dawei-Huang-CV-ZH.pdf", icon: doc }
-    # - { text: "CV (EN)", href: "assets/cv/Dawei-Huang-CV-EN.pdf", icon: doc }
     - { text: "GitHub", href: "https://github.com/H-Dw", icon: github }
     # 填上链接这几项才会显示，留空则自动隐藏。
     - { text: "Google Scholar", href: "", icon: scholar }

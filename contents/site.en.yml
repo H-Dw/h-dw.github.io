@@ -32,10 +32,6 @@ hero:
     lets plurality disclose the whole.
   portrait_alt: Dawei Huang
   actions:
-    # Email and CV downloads are paused. Uncomment these entries to restore them.
-    # - { text: "Email", href: "mailto:dawei_huang@163.com", icon: mail, primary: true }
-    # - { text: "CV (EN)", href: "assets/cv/Dawei-Huang-CV-EN.pdf", icon: doc }
-    # - { text: "CV (中文)", href: "assets/cv/Dawei-Huang-CV-ZH.pdf", icon: doc }
     - { text: "GitHub", href: "https://github.com/H-Dw", icon: github }
     # Fill in a url to make these appear. Leave empty and they stay hidden.
     - { text: "Google Scholar", href: "", icon: scholar }
