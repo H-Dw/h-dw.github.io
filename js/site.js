@@ -215,7 +215,7 @@
   }
 
   function load(lang) {
-    return fetch("contents/site." + lang + ".yml?v=20261221-6", { cache: "no-cache" })
+    return fetch("contents/site." + lang + ".yml?v=20261221-7", { cache: "no-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.text();
