@@ -103,6 +103,11 @@ publications:
   title: Publications
   link_label: Paper
   items:
+  - title: 'IgGM2: An All-Atom Foundation Model for Adaptive Immune Receptor Design'
+    venue: ICLR 2027
+    url: https://www.biorxiv.org/content/10.64898/2026.07.09.737510v1
+    link_label: Preprint
+    authors: Jian Ma, Fandi Wu, …, **Dawei Huang**, …, Junchi Yan
   - title: Collective Supervision for Unified Biomolecular Conformation and Dynamics Modeling with CoDyna
     venue: NeurIPS 2026
     url: https://neurips.cc/virtual/2026/poster/154861
