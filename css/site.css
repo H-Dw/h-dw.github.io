@@ -654,7 +654,6 @@ html[lang="zh-CN"] .hero-thesis { text-wrap: balance; }
 .work { padding: 20px 0; scroll-margin-top: var(--bar-h); }
 .work + .work { border-top: 1px solid var(--rule); }
 .projects-label { font-size: 1.1rem; font-weight: 600; margin: 0 0 24px; }
-.collaboration { font-size: 0.88rem; color: var(--slate); margin: 16px 0 0; }
 .work h5, .product h3 { font-size: 1.16rem; font-weight: 600; margin: 0; }
 .product > span { color: var(--accent, var(--alpen)); font-size: 0.84rem; }
 .work p, .product p { margin: 6px 0 0; font-size: 0.96rem; color: var(--ink-2); }
@@ -683,6 +682,13 @@ html[lang="zh-CN"] .hero-thesis { text-wrap: balance; }
 
 /* Product screenshots */
 .product { display: flex; flex-direction: column; align-items: flex-start; }
+.product-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
+.product-title span { color: var(--glacier); font-size: 0.85rem; font-weight: 500; }
+@media (max-width: 360px) {
+  .product-title { column-gap: 7px; }
+  .product-title h3 { font-size: 1rem; }
+  .product-title span { font-size: 0.75rem; }
+}
 .product p { margin-block: 10px 20px; }
 .preview {
   display: block;
@@ -783,7 +789,6 @@ body:has(.demo-lightbox[open]) { overflow: hidden; }
   margin: 0;
   padding: 0;
 }
-.awardlist + h3 { margin-top: 36px; }
 .awardlist li {
   display: grid;
   align-items: baseline;

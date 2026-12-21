@@ -108,7 +108,9 @@
     document.getElementById("project-cases").innerHTML = projects.items.map(function (project) {
       var img = project.image;
       return '<article class="product" id="project-' + esc(project.id) + '">' +
-        '<h3>' + esc(project.name) + '</h3><span>' + esc(project.badge) + '</span>' +
+        '<header class="product-title"><h3>' + esc(project.name) + '</h3>' +
+          (project.award ? '<span>' + esc(project.award) + '</span>' : '') +
+        '</header><span>' + esc(project.badge) + '</span>' +
         '<p>' + esc(project.summary) + '</p>' +
         '<a class="preview" href="' + esc(img.src) + '" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="' +
           esc(projects.expand + " · " + project.name) + '">' +
@@ -152,13 +154,9 @@
   }
 
   function renderAwards(awards) {
-    function list(items) {
-      return items.map(function (award) {
-        return '<li><strong>' + esc(award.text) + '</strong><span>' + esc(award.org) + '</span></li>';
-      }).join("");
-    }
-    document.getElementById("awards").innerHTML = list(awards.items);
-    document.getElementById("competitions").innerHTML = list(awards.competitions);
+    document.getElementById("awards").innerHTML = awards.items.map(function (award) {
+      return '<li><strong>' + esc(award.text) + '</strong><span>' + esc(award.org) + '</span></li>';
+    }).join("");
   }
 
   function renderMisc(data) {
@@ -213,7 +211,7 @@
   }
 
   function load(lang) {
-    return fetch("contents/site." + lang + ".yml?v=20261221-2", { cache: "no-cache" })
+    return fetch("contents/site." + lang + ".yml?v=20261221-4", { cache: "no-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.text();

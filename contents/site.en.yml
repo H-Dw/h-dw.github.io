@@ -96,7 +96,6 @@ research:
       name: EvoSEEK
       goal: AI agents draw on published research and past results to propose hypotheses for the next experiment.
   projects_label: Projects I helped lead
-  collaboration: Collaborative research · Flexible protein complex modeling (ongoing, fourth author)
 
 publications:
   title: Publications
@@ -152,6 +151,7 @@ projects:
       alt: HePai comparing three itineraries for a group outing
   - id: hackerchain
     name: HackerChain
+    award: AI Future Hackathon · 8th place
     badge: Team project
     summary: For this startup assistant, I built the features that extract requirements from conversations and generate brand posters.
     image:
@@ -175,12 +175,6 @@ awards:
     org: SUSTech · Class of 2026
   - text: Outstanding Undergraduate
     org: South China Agricultural University · Class of 2023
-  competition_label: Team competition results
-  competitions:
-  - text: IgGM model · Top 3
-    org: AIntibody global antibody design challenge
-  - text: HackerChain · 8th place
-    org: AI Future Hackathon
 
 contact:
   eyebrow: Contact
